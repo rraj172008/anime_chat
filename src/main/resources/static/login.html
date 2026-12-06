@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Anime Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07060f">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand">
+      <div class="brand-mark"><span>Anime</span> Chat</div>
+      <h1>Talk to the characters you <em>love.</em></h1>
+      <p>One-on-one conversations that stay in character, and remember you the next time you come back.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to continue your conversations.</p>
+
+        <div id="form-error" class="alert hidden" role="alert"></div>
+
+        <form id="auth-form" data-mode="login" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input class="input has-toggle" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button class="toggle-pw" type="button">Show</button>
+            </div>
+            <div class="field-error" data-error-for="password"></div>
+          </div>
+          <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-switch">New here? <a href="/register.html">Create an account</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

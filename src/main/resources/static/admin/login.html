@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin sign in | Anime Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-brand">
+      <div class="brand-mark"><span>Anime</span> Chat</div>
+      <h1>Control <em>room.</em></h1>
+      <p>Manage characters, personalities and platform activity.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <span class="admin-tag">Administrators only</span>
+        <h2>Admin sign in</h2>
+        <p class="sub">Use your administrator credentials.</p>
+
+        <div id="form-error" class="alert hidden" role="alert"></div>
+
+        <form id="auth-form" data-mode="admin" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email">
+            <div class="field-error" data-error-for="email"></div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input class="input has-toggle" id="password" name="password" type="password" autocomplete="current-password">
+              <button class="toggle-pw" type="button">Show</button>
+            </div>
+            <div class="field-error" data-error-for="password"></div>
+          </div>
+          <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-switch small"><a href="/login.html">Back to the main site</a></p>
+      </div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Anime Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#07060f">
+</head>
+<body>
+  <header class="adm-top">
+    <div class="adm-brand"><span>Anime</span> Chat admin</div>
+    <nav class="adm-tabs">
+      <button class="adm-tab active" data-view="stats" type="button">Overview</button>
+      <button class="adm-tab" data-view="list" type="button">Characters</button>
+    </nav>
+    <button id="logout" class="btn btn-sm" type="button">Log out</button>
+  </header>
+
+  <main class="adm-main">
+    <section id="view-stats">
+      <div class="adm-head"><h1>Overview</h1></div>
+      <div id="stat-grid" class="stat-grid"></div>
+      <div class="panel"><h3>Most popular characters</h3><div id="top-list"></div></div>
+    </section>
+
+    <section id="view-list" class="hidden">
+      <div class="adm-head">
+        <h1>Characters</h1>
+        <button id="new-char" class="btn btn-primary" type="button">+ New character</button>
+      </div>
+      <div id="char-list" class="char-list"></div>
+    </section>
+
+    <section id="view-edit" class="hidden">
+      <div class="adm-head">
+        <h1 id="edit-title">New character</h1>
+        <button id="back" class="btn btn-sm" type="button">Back to list</button>
+      </div>
+      <div class="edit-layout">
+        <form id="char-form" novalidate>
+          <div id="form-error" class="alert hidden" role="alert"></div>
+          <div id="fields"></div>
+          <label class="check"><input type="checkbox" id="f-active" checked> Visible in the public gallery</label>
+          <div class="form-actions">
+            <button id="save-btn" class="btn btn-primary" type="submit">Save character</button>
+          </div>
+        </form>
+        <aside class="panel img-panel">
+          <h3>Profile image</h3>
+          <div id="img-preview" class="img-preview"></div>
+          <input id="img-file" type="file" accept="image/png,image/jpeg" class="hidden">
+          <div class="img-actions">
+            <button id="img-pick" class="btn btn-sm" type="button">Upload</button>
+            <button id="img-remove" class="btn btn-sm btn-danger" type="button">Remove</button>
+          </div>
+          <p class="hint">JPEG or PNG, at least 128 x 128 px, max 2 MB. Use only images you have the rights to.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <h3>Delete character?</h3>
+    <p id="dlg-text"></p>
+    <div class="dlg-actions">
+      <button id="dlg-cancel" class="btn btn-sm" type="button">Cancel</button>
+      <button id="dlg-ok" class="btn btn-sm btn-del" type="button">Delete permanently</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

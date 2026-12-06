@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: JSESSIONID
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: anime-chat
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update          # schema is owned by Flyway
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-cache: true       # revalidate static files (fast 304s) so updates show immediately
+
+app:
+  upload-dir: ${UPLOAD_DIR:./uploads}
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.8-flash}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+  memory:
+    enabled: ${MEMORY_ENABLED:true}
+    model: ${MEMORY_MODEL:}
+    json-mode: ${MEMORY_JSON_MODE:true}
+  limits:
+    login-per-minute: ${LOGIN_PER_MINUTE:10}
+    register-per-hour: ${REGISTER_PER_HOUR:5}
+    chat-per-minute: ${CHAT_PER_MINUTE:15}
+    chat-per-day: ${CHAT_PER_DAY:200}
+    conversations-per-hour: ${CONVERSATIONS_PER_HOUR:30}
