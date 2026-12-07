@@ -1,0 +1,19 @@
+/* Privacy link shown under the sign-in / register form.
+   Link this file AFTER tokens.css and auth.css. */
+
+.privacy-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+  color: var(--text-dim); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; position: relative; z-index: 2;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.privacy-link::before {
+  content: ""; width: 13px; height: 13px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffcf8a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.privacy-link:hover {
+  color: #fff; border-color: rgba(255, 184, 112, 0.8); background: rgba(255, 184, 112, 0.14);
+  box-shadow: 0 6px 20px rgba(255, 122, 69, 0.22); transform: translateY(-1px);
+}
+.privacy-link:active { transform: translateY(0); }

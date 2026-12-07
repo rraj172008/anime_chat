@@ -1,6 +1,6 @@
 server:
-  port: 8080
-  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  port: ${PORT:8080}
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:framework}
   servlet:
     session:
       timeout: 8h
@@ -8,7 +8,7 @@ server:
         name: JSESSIONID
         http-only: true
         same-site: lax
-        secure: ${SESSION_COOKIE_SECURE:false}
+        secure: ${SESSION_COOKIE_SECURE:true}
   error:
     include-message: never
     include-stacktrace: never
@@ -23,7 +23,7 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: update          # schema is owned by Flyway
+      ddl-auto: validate        # schema is owned by Flyway
     properties:
       hibernate:
         jdbc:

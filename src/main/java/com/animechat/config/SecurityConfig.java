@@ -73,8 +73,8 @@ public class SecurityConfig {
                         .addFilterBefore(new AuthRateLimitFilter(rateLimiter, loginPerMinute, registerPerHour), CsrfFilter.class)
             .securityContext(sc -> sc.securityContextRepository(ctxRepo))
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/", "/index.html", "/login.html", "/register.html",
-                                 "/admin/login.html", "/css/**", "/js/**", "/img/**",
+                .requestMatchers("/", "/index.html", "/login.html", "/register.html", "/privacy.html",
+                                 "/admin/login.html", "/css/**", "/js/**", "/img/**", "/fonts/**",
                                  "/favicon.ico", "/error", "/media/**").permitAll()
                 .requestMatchers(HttpMethod.POST,
                                  "/api/auth/register", "/api/auth/login", "/api/auth/admin-login").permitAll()
@@ -90,7 +90,7 @@ public class SecurityConfig {
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                     "default-src 'self'; script-src 'self'; " +
                     "style-src 'self' https://fonts.googleapis.com; " +
-                    "font-src https://fonts.gstatic.com; img-src 'self' data:; " +
+                    "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; " +
                     "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"))
                                 .frameOptions(f -> f.deny())
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));

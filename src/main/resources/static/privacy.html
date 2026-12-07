@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | Anime Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#bd423a">
+  <style>
+    body { min-height: 100vh; height: auto; }
+    /* faint landscape behind the page, same as the admin pages */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.45;
+      background: var(--scene) center bottom / cover no-repeat;
+    }
+    .legal { max-width: 780px; margin: 0 auto; padding: 40px 20px 90px; }
+    .legal-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+    .legal-brand { font: 700 24px var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 14px rgba(60, 20, 0, 0.55); }
+    .legal-brand span { color: #fff0c8; }
+    .legal-card {
+      padding: 36px 34px 40px; border: 1px solid rgba(255, 210, 150, 0.24); border-radius: var(--radius-lg);
+      background: rgba(56, 25, 12, 0.84); backdrop-filter: blur(8px);
+      box-shadow: 0 20px 60px rgba(25, 8, 2, 0.45);
+    }
+    .legal h1 { font-size: clamp(34px, 6vw, 52px); text-transform: uppercase; letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 28px rgba(255, 170, 70, 0.5); }
+    .updated { margin: 8px 0 26px; color: var(--text-faint); font-size: 13px; }
+    .legal h2 { margin: 34px 0 10px; font-size: 28px; color: #fff0c8; }
+    .legal p, .legal li { color: var(--text-dim); font-size: 15.5px; }
+    .legal p { margin: 0 0 12px; }
+    .legal ul { margin: 0 0 12px; padding-left: 22px; }
+    .legal li { margin: 6px 0; }
+    .legal strong { color: var(--text); }
+    .short {
+      margin: 0 0 8px; padding: 18px 20px; border: 1px solid rgba(255, 184, 112, 0.5); border-radius: var(--radius);
+      background: rgba(255, 184, 112, 0.1);
+    }
+    .short h2 { margin-top: 0; }
+    .short ul { margin-bottom: 0; }
+    .who { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 14.5px; }
+    .who th, .who td { padding: 11px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); color: var(--text-dim); }
+    .who th { font-weight: 600; color: var(--text); width: 34%; }
+    .who tr:first-child th, .who tr:first-child td { border-top: 0; }
+    /* things the site owner must fill in before publishing */
+    .fill { padding: 0 5px; border-radius: 5px; background: #ffe08a; color: #4a2300; font-weight: 600; }
+    .back { font-size: 14px; }
+    @media (max-width: 600px) {
+      .legal-card { padding: 26px 20px 30px; }
+      .who th { width: 38%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal">
+    <div class="legal-top">
+      <div class="legal-brand"><span>Anime</span> Chat</div>
+      <a class="back" href="/login.html">Back to sign in</a>
+    </div>
+
+    <article class="legal-card">
+      <h1>Privacy</h1>
+      <p class="updated">Last updated: <span class="fill">6 December 2026</span></p>
+
+      <p>Anime Chat is a small project run by one person. This page explains, in plain words, what the site stores about you, who can see it, and what you can do about it.</p>
+
+      <section class="short">
+        <h2>The short version</h2>
+        <ul>
+          <li><strong>Your password is never stored.</strong> The database keeps only a scrambled (hashed) version that cannot be turned back into your password. Nobody can read it, including the person who runs the site.</li>
+          <li><strong>We don't sell your data</strong> or show ads.</li>
+          <li><strong>You can delete</strong> your chats and memories at any time, and you can ask us to delete your whole account.</li>
+        </ul>
+      </section>
+
+     
+
+      <h2>Who can see what</h2>
+      <table class="who">
+        <tr><th>Your password</th><td>Nobody. Only a one-way hashed version is stored.</td></tr>
+        <tr><th>Your email and username</th><td>The site owner, through the database. They are not shown in the admin panel and are never shared with other users.</td></tr>
+        <tr><th>The AI service</th><td>Your messages are sent to <span class="fill">Google Gemini</span> to generate replies. They process the text under their own privacy terms.</td></tr>
+      </table>
+
+      <h2>Services we use</h2>
+      <ul>
+        <li><strong>Hosting:</strong> <span class="fill">Vercel</span> serves the website.</li>
+        <li><strong>Database:</strong> <span class="fill">SQL</span> stores accounts, chats and memories.</li>
+        <li><strong>AI replies:</strong> <span class="fill">Google Gemini flash 3.6</span>, as described above.</li>
+        <li><strong>Fonts:</strong> pages load fonts from Google Fonts, which may see your IP address when they do.</li>
+      </ul>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li><strong>Delete a chat:</strong> use the delete (×) button next to it in the sidebar.</li>
+        <li><strong>Delete a memory:</strong> open the info panel in a chat and delete it there.</li>
+        <li><strong>Delete your account:</strong> email <span class="fill">rishurajbackup@gmail.com</span> from the address you signed up with and we'll remove it <span class="fill">within 30 days</span>.</li>
+        <li><strong>Forgot your password?</strong> Since nobody can look it up, it has to be reset <span class="fill">email us.</span>.</li>
+      </ul>
+
+      <h2>How we protect your data</h2>
+      <ul>
+        <li>The site uses HTTPS, so what you send is encrypted on its way to us.</li>
+        <li>Passwords are hashed before they are saved.</li>
+        <li>Secret keys and admin access are kept on the server, not in the pages you load.</li>
+      </ul>
+      <p>No website can promise perfect security, but we take reasonable care, and if something goes wrong that affects your data we will tell you.</p>
+
+      <h2>About the characters</h2>
+      <p>The characters are AI. They are not the real people or the original shows' creators, and they can be wrong or say odd things. Please don't share passwords, bank details, or other sensitive personal information in a chat, and don't treat a character's replies as professional advice. Please do not bully / abuse any character if you do not want them going cross. Profanity and offensive language are striclty prohibited.</p>
+
+      <h2>Age</h2>
+      <p>Anime Chat is meant for people aged <span class="fill">13</span> and over. If you're under 18, please ask a parent or guardian before you sign up.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this page changes in a way that matters, we'll update the date at the top. Questions, or want something deleted? Email <span class="fill">rishurajbackup@gmail.com</span>.</p>
+       
+      <h2>Concluding everything, this page is just an attempted small scale project meant for fun. The creater wishes you the best and hopes that you enjoy it! </h2>
+    </article>
+  </div>
+</body>
+</html>
