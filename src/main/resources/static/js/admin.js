@@ -168,7 +168,7 @@
     if (!saved) { box.textContent = 'Save the character first, then upload an image.'; return; }
     if (current.imageUrl) {
       const img = el('img');
-      img.src = current.imageUrl + '?t=' + Date.now();   // bust the 7-day cache after replacing
+      img.src = current.imageUrl;   // every upload gets a new unique URL, so no cache busting is needed
       img.alt = 'Profile image preview';
       box.appendChild(img);
     } else {

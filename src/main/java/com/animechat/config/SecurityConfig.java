@@ -90,7 +90,7 @@ public class SecurityConfig {
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                     "default-src 'self'; script-src 'self'; " +
                     "style-src 'self' https://fonts.googleapis.com; " +
-                    "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; " +
+                    "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; " +
                     "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"))
                                 .frameOptions(f -> f.deny())
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));

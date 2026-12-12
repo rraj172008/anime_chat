@@ -321,10 +321,9 @@
 
     /** Called after a reply is saved: refresh the sidebar and tell the memory panel to look for new facts. */
   function replied() {
-          replied();
-    document.dispatchEvent(new CustomEvent('chat:replied'));
-  }
-
+  App.sidebar.refresh();
+  document.dispatchEvent(new CustomEvent('chat:replied'));
+}
   async function send() {
     if (st.sending || ui.input.disabled) return;
     const text = ui.input.value.trim();

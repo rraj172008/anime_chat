@@ -17,7 +17,7 @@ public class AnimeCharacter {
     @Column(name = "anime_title", nullable = false, length = 150)
     private String animeTitle;
 
-    @Column(name = "image_filename", length = 100)
+    @Column(name = "image_filename", length = 500)
     private String imageFilename;
 
     @Column(name = "short_description", nullable = false, length = 300)

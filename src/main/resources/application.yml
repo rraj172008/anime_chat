@@ -32,8 +32,8 @@ spring:
     enabled: true
   servlet:
     multipart:
-      max-file-size: 2MB
-      max-request-size: 3MB
+      max-file-size: 5MB
+      max-request-size: 5MB
   web:
     resources:
       cache:
@@ -60,3 +60,8 @@ app:
     chat-per-minute: ${CHAT_PER_MINUTE:15}
     chat-per-day: ${CHAT_PER_DAY:200}
     conversations-per-hour: ${CONVERSATIONS_PER_HOUR:30}
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME}
+  api-key: ${CLOUDINARY_API_KEY}
+  api-secret: ${CLOUDINARY_API_SECRET}

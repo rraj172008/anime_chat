@@ -1,10 +1,10 @@
 package com.animechat.service;
 
 import com.animechat.exception.ApiException;
-import jakarta.annotation.PostConstruct;
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -15,11 +15,12 @@ import javax.imageio.stream.ImageOutputStream;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.UUID;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Service
@@ -32,21 +33,18 @@ public class ImageService {
     private static final int MAX_DIM = 4096;
     private static final long MAX_PIXELS = 16_000_000L;
     private static final int OUTPUT_MAX_SIDE = 1000;
-    private static final Pattern SAFE_NAME = Pattern.compile("^[0-9a-f]{32}\\.(jpg|png)$");
 
-    private final Path dir;
+    private static final String FOLDER = "anime_chat/characters";
+    private static final String CLOUD_HOST = "https://res.cloudinary.com/";
+    private static final Pattern PUBLIC_ID = Pattern.compile("/upload/(?:v\\d+/)?(.+)\\.[A-Za-z0-9]+$");
 
-    public ImageService(@Value("${app.upload-dir}") String uploadDir) {
-        this.dir = Path.of(uploadDir).toAbsolutePath().normalize().resolve("characters");
+    private final Cloudinary cloudinary;
+
+    public ImageService(Cloudinary cloudinary) {
+        this.cloudinary = cloudinary;
     }
 
-    @PostConstruct
-    void init() throws IOException {
-        Files.createDirectories(dir);
-        log.info("Character images stored in {}", dir);
-    }
-
-    /** Validates, re-encodes and stores the image. Returns the generated filename. */
+    /** Validates, re-encodes and uploads the image. Returns the permanent https URL. */
     public String store(MultipartFile file) {
         if (file == null || file.isEmpty()) throw bad("Choose an image file");
         if (file.getSize() > MAX_BYTES) throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "Image must be 2 MB or smaller");
@@ -64,35 +62,39 @@ public class ImageService {
         BufferedImage source = decode(bytes, png);
         BufferedImage output = redraw(source, png && source.getColorModel().hasAlpha());
 
-        String filename = UUID.randomUUID().toString().replace("-", "") + (png ? ".png" : ".jpg");
-        Path target = dir.resolve(filename);
+        byte[] data;
         try {
-            if (png) {
-                ImageIO.write(output, "png", target.toFile());
-            } else {
-                writeJpeg(output, target);
-            }
+            data = encode(output, png);
         } catch (IOException e) {
-            log.error("Failed to write image", e);
-            throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Could not save the image");
+            log.error("Failed to encode image", e);
+            throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Could not process the image");
         }
-        return filename;
-    }
 
-    /** Returns the file path if the name is a valid stored image, otherwise null. */
-    public Path resolve(String filename) {
-        if (filename == null || !SAFE_NAME.matcher(filename).matches()) return null;
-        Path p = dir.resolve(filename).normalize();
-        if (!p.startsWith(dir) || !Files.isRegularFile(p)) return null;
-        return p;
-    }
-
-    public void delete(String filename) {
-        if (filename == null || !SAFE_NAME.matcher(filename).matches()) return;
+        String url;
         try {
-            Files.deleteIfExists(dir.resolve(filename));
-        } catch (IOException e) {
-            log.warn("Could not delete image {}", filename, e);
+            Map<?, ?> result = cloudinary.uploader().upload(data, ObjectUtils.asMap(
+                    "public_id", FOLDER + "/" + UUID.randomUUID().toString().replace("-", ""),
+                    "resource_type", "image"));
+            Object secure = result.get("secure_url");
+            url = secure == null ? null : secure.toString();
+        } catch (IOException | RuntimeException e) {
+            log.error("Cloudinary upload failed", e);
+            url = null;
+        }
+        if (url == null) throw new ApiException(HttpStatus.BAD_GATEWAY, "Could not upload the image. Please try again.");
+        return url;
+    }
+
+    /** Deletes an image from Cloudinary. Ignores null values and old local file names. */
+    public void delete(String imageUrl) {
+        if (imageUrl == null || !imageUrl.startsWith(CLOUD_HOST)) return;
+        Matcher m = PUBLIC_ID.matcher(imageUrl);
+        if (!m.find()) return;
+        try {
+            cloudinary.uploader().destroy(m.group(1),
+                    ObjectUtils.asMap("resource_type", "image", "invalidate", true));
+        } catch (IOException | RuntimeException e) {
+            log.warn("Could not delete image {}", imageUrl, e);
         }
     }
 
@@ -156,17 +158,23 @@ public class ImageService {
         return out;
     }
 
-    private static void writeJpeg(BufferedImage img, Path target) throws IOException {
-        ImageWriter writer = ImageIO.getImageWritersByFormatName("jpeg").next();
-        try (ImageOutputStream os = ImageIO.createImageOutputStream(target.toFile())) {
-            ImageWriteParam param = writer.getDefaultWriteParam();
-            param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
-            param.setCompressionQuality(0.88f);
-            writer.setOutput(os);
-            writer.write(null, new IIOImage(img, null, null), param);   // null metadata = none written
-        } finally {
-            writer.dispose();
+    private static byte[] encode(BufferedImage img, boolean png) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        if (png) {
+            ImageIO.write(img, "png", out);
+        } else {
+            ImageWriter writer = ImageIO.getImageWritersByFormatName("jpeg").next();
+            try (ImageOutputStream os = ImageIO.createImageOutputStream(out)) {
+                ImageWriteParam param = writer.getDefaultWriteParam();
+                param.setCompressionMode(ImageWriteParam.MODE_EXPLICIT);
+                param.setCompressionQuality(0.88f);
+                writer.setOutput(os);
+                writer.write(null, new IIOImage(img, null, null), param);
+            } finally {
+                writer.dispose();
+            }
         }
+        return out.toByteArray();
     }
 
     private static ApiException bad(String message) {
