@@ -41,7 +41,11 @@ spring:
           no-cache: true       # revalidate static files (fast 304s) so updates show immediately
 
 app:
-  upload-dir: ${UPLOAD_DIR:./uploads}
+  base-url: ${APP_BASE_URL:http://localhost:8080}   # used to build password-reset links
+  mail:
+    brevo-api-key: ${BREVO_API_KEY:}
+    from-email: ${MAIL_FROM_EMAIL:}
+    from-name: ${MAIL_FROM_NAME:Anime Chat}
   admin:
     username: ${ADMIN_USERNAME:admin}
     email: ${ADMIN_EMAIL:}
@@ -57,6 +61,7 @@ app:
   limits:
     login-per-minute: ${LOGIN_PER_MINUTE:10}
     register-per-hour: ${REGISTER_PER_HOUR:5}
+    recovery-per-hour: ${RECOVERY_PER_HOUR:10}
     chat-per-minute: ${CHAT_PER_MINUTE:15}
     chat-per-day: ${CHAT_PER_DAY:200}
     conversations-per-hour: ${CONVERSATIONS_PER_HOUR:30}

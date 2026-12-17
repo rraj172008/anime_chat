@@ -34,7 +34,9 @@ public class ImageService {
     private static final long MAX_PIXELS = 16_000_000L;
     private static final int OUTPUT_MAX_SIDE = 1000;
 
-    private static final String FOLDER = "anime_chat/characters";
+    public static final String CHARACTER_FOLDER = "anime_chat/characters";
+    public static final String AVATAR_FOLDER = "anime_chat/avatars";
+
     private static final String CLOUD_HOST = "https://res.cloudinary.com/";
     private static final Pattern PUBLIC_ID = Pattern.compile("/upload/(?:v\\d+/)?(.+)\\.[A-Za-z0-9]+$");
 
@@ -44,8 +46,13 @@ public class ImageService {
         this.cloudinary = cloudinary;
     }
 
-    /** Validates, re-encodes and uploads the image. Returns the permanent https URL. */
+    /** Character pictures (unchanged behaviour). */
     public String store(MultipartFile file) {
+        return store(file, CHARACTER_FOLDER);
+    }
+
+    /** Validates, re-encodes and uploads the image into the given Cloudinary folder. Returns the https URL. */
+    public String store(MultipartFile file, String folder) {
         if (file == null || file.isEmpty()) throw bad("Choose an image file");
         if (file.getSize() > MAX_BYTES) throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "Image must be 2 MB or smaller");
 
@@ -73,7 +80,7 @@ public class ImageService {
         String url;
         try {
             Map<?, ?> result = cloudinary.uploader().upload(data, ObjectUtils.asMap(
-                    "public_id", FOLDER + "/" + UUID.randomUUID().toString().replace("-", ""),
+                    "public_id", folder + "/" + UUID.randomUUID().toString().replace("-", ""),
                     "resource_type", "image"));
             Object secure = result.get("secure_url");
             url = secure == null ? null : secure.toString();
@@ -85,7 +92,7 @@ public class ImageService {
         return url;
     }
 
-    /** Deletes an image from Cloudinary. Ignores null values and old local file names. */
+    /** Deletes an image from Cloudinary. Ignores null values and anything that is not a Cloudinary URL. */
     public void delete(String imageUrl) {
         if (imageUrl == null || !imageUrl.startsWith(CLOUD_HOST)) return;
         Matcher m = PUBLIC_ID.matcher(imageUrl);

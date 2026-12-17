@@ -1,89 +1,84 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy | Anime Chat</title>
+  <title>Anime Chat | Privacy</title>
+  <meta name="theme-color" content="#13202a">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/privacy-page.css">
-  <link rel="stylesheet" href="/css/privacy.css">
-  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#bd423a">
-  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="/css/chalk-theme.css">
 </head>
+
 <body>
-  <div class="legal">
-    <div class="legal-top">
-      <div class="legal-brand"><span>Anime</span> Chat</div>
-      <a class="back" href="/login.html">Back to sign in</a>
-    </div>
+  <video class="bg-video" src="/video/bg.mp4"
+         poster="/video/bg-poster.jpg"
+         autoplay muted loop playsinline preload="auto"
+         aria-hidden="true" tabindex="-1"></video>
 
-    <article class="legal-card">
-      <h1>Privacy</h1>
-      <p class="updated">Last updated: <span class="fill">11 December 2026</span></p>
+  <div class="bg-veil"></div>
 
-      <p>Anime Chat is a small project run by one person. This page explains, in plain words, what the site stores about you, who can see it, and what you can do about it.</p>
+  <main class="stage top">
+    <section class="sheet" aria-labelledby="page-title">
 
-      <section class="short">
-        <h2>The short version</h2>
-        <ul>
-          <li><strong>Your password is never stored.</strong> The database keeps only a scrambled (hashed) version that cannot be turned back into your password. Nobody can read it, including the person who runs the site.</li>
-          <li><strong>We don't sell your data</strong> or show ads.</li>
-          <li><strong>You can delete</strong> your chats and memories at any time, and you can ask us to delete your whole account.</li>
-        </ul>
-      </section>
+      <p class="back">
+        <a href="/">&larr; back to Anime Chat</a>
+      </p>
 
-     
+      <h1 id="page-title">Privacy & Guidelines</h1>
 
-      <h2>Who can see what</h2>
-      <table class="who">
-        <tr><th>Your password</th><td>Nobody. Only a one-way hashed version is stored.</td></tr>
-        <tr><th>Your email and username</th><td>The site owner, through the database. They are not shown in the admin panel and are never shared with other users.</td></tr>
-        <tr><th>The AI service</th><td>Your messages are sent to <span class="fill">Google Gemini</span> to generate replies. They process the text under their own privacy terms.</td></tr>
-      </table>
+      <p>
+        A few things you should know before using Anime Chat.
+      </p>
 
-      <h2>Services we use</h2>
+      <h2>About the Website</h2>
+      <p>
+        Anime Chat is independently developed, managed and maintained
+        by a single individual. It is a personal project built for
+        entertainment and creative interaction.
+      </p>
+
+      <h2>Your Privacy</h2>
       <ul>
-        <li><strong>Hosting:</strong> <span class="fill">Render</span> serves the website.</li>
-        <li><strong>Database:</strong> <span class="fill">SQL</span> stores accounts, chats and memories.</li>
-        <li><strong>AI replies:</strong> <span class="fill">Google Gemini flash 3.6</span>, as described above.</li>
-        <li><strong>Fonts:</strong> pages load fonts from Google Fonts, which may see your IP address when they do.</li>
+        <li>We do not store personal information.</li>
+        <li>Please avoid sharing sensitive details, passwords,
+            financial information or other personal information
+            during conversations.</li>
       </ul>
 
-      <h2>Note</h2>
-      <li>Please note that the website is hosted on Render's free tier. As a result, it automatically enters a sleep state after 15 minutes of inactivity. When someone accesses the website after this period, the initial loading time may take approximately <strong>30–60 seconds</strong> while the server restarts.</li>
-
-
-      <h2>Your choices</h2>
+      <h2>Community Guidelines</h2>
       <ul>
-        <li><strong>Delete a chat:</strong> use the delete (×) button next to it in the sidebar.</li>
-        <li><strong>Delete a memory:</strong> open the info panel in a chat and delete it there.</li>
-        <li><strong>Delete your account:</strong> email <span class="fill">rishurajbackup@gmail.com</span> from the address you signed up with and we'll remove it <span class="fill">within 30 days</span>.</li>
-        <li><strong>Forgot your password?</strong> Since nobody can look it up, it has to be reset <span class="fill">email us.</span>.</li>
+        <li>Anime Chat is intended for users aged 13 and above.</li>
+        <li>Abuse, harassment and bullying of characters are
+            strictly prohibited.</li>
+        <li>Please use the platform responsibly and treat
+            interactions respectfully.</li>
       </ul>
 
-      <h2>How we protect your data</h2>
-      <ul>
-        <li>The site uses HTTPS, so what you send is encrypted on its way to us.</li>
-        <li>Passwords are hashed before they are saved.</li>
-        <li>Secret keys and admin access are kept on the server, not in the pages you load.</li>
-      </ul>
-      <p>No website can promise perfect security, but we take reasonable care, and if something goes wrong that affects your data we will tell you.</p>
+      <h2>Feedback & Support</h2>
+      <p>
+        Found a discrepancy, experienced an issue, have a suggestion
+        or want to report a change that needs attention?
+        Feel free to reach out.
+      </p>
 
-      <h2>About the characters</h2>
-      <p>The characters are AI. They are not the real people or the original shows' creators, and they can be wrong or say odd things. Please don't share passwords, bank details, or other sensitive personal information in a chat, and don't treat a character's replies as professional advice. Please do not bully / abuse any character if you do not want them going cross. Profanity and offensive language are striclty prohibited.</p>
+      <p>
+        <a href="mailto:rishurajbackup@gmail.com">
+          rishurajbackup@gmail.com
+        </a>
+      </p>
 
-      <h2>Age</h2>
-      <p>Anime Chat is meant for people aged <span class="fill">13</span> and over. If you're under 18, please ask a parent or guardian before you sign up.</p>
+      <p class="alt">
+        <a href="/">Back to login</a>
+      </p>
 
-      <h2>Changes and contact</h2>
-      <p>If this page changes in a way that matters, we'll update the date at the top. Questions, or want something deleted? Email <span class="fill">rishurajbackup@gmail.com</span>.</p>
-       
-      <h2>Concluding everything, this page is just an attempted small scale project meant for fun. The creater wishes you the best and hopes that you enjoy it! </h2>
-    </article>
-  </div>
+    </section>
+  </main>
+
+  <script src="/js/bg.js"></script>
+  <script src="/js/music.js"></script>
 </body>
 </html>

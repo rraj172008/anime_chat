@@ -48,7 +48,8 @@ public class SecurityConfig {
        SecurityFilterChain filterChain(HttpSecurity http, SecurityContextRepository ctxRepo,
                                     RateLimiter rateLimiter,
                                     @Value("${app.limits.login-per-minute:10}") int loginPerMinute,
-                                    @Value("${app.limits.register-per-hour:5}") int registerPerHour) throws Exception {
+                                    @Value("${app.limits.register-per-hour:5}") int registerPerHour,
+                                    @Value("${app.limits.recovery-per-hour:10}") int recoveryPerHour) throws Exception {
         AuthenticationEntryPoint entryPoint = (req, res, ex) -> {
             String uri = req.getRequestURI();
             if (uri.startsWith("/api/")) {
@@ -70,14 +71,16 @@ public class SecurityConfig {
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
             .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
-                        .addFilterBefore(new AuthRateLimitFilter(rateLimiter, loginPerMinute, registerPerHour), CsrfFilter.class)
+                        .addFilterBefore(new AuthRateLimitFilter(rateLimiter, loginPerMinute, registerPerHour, recoveryPerHour), CsrfFilter.class)
             .securityContext(sc -> sc.securityContextRepository(ctxRepo))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/", "/index.html", "/login.html", "/register.html", "/privacy.html",
+                                 "/forgot-password.html", "/reset-password.html",
                                  "/admin/login.html", "/css/**", "/js/**", "/img/**", "/fonts/**",
-                                 "/favicon.ico", "/error", "/media/**").permitAll()
+                                 "/video/**", "/audio/**", "/favicon.ico", "/error").permitAll()
                 .requestMatchers(HttpMethod.POST,
-                                 "/api/auth/register", "/api/auth/login", "/api/auth/admin-login").permitAll()
+                                 "/api/auth/register", "/api/auth/login", "/api/auth/admin-login",
+                                 "/api/auth/forgot-password", "/api/auth/reset-password").permitAll()
                 .requestMatchers("/api/admin/**", "/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint(entryPoint).accessDeniedHandler(denied))
@@ -90,7 +93,8 @@ public class SecurityConfig {
                 .contentSecurityPolicy(csp -> csp.policyDirectives(
                     "default-src 'self'; script-src 'self'; " +
                     "style-src 'self' https://fonts.googleapis.com; " +
-                    "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://res.cloudinary.com; " +
+                    "font-src 'self' data: https://fonts.gstatic.com; " +
+                    "img-src 'self' data: https://res.cloudinary.com; media-src 'self'; " +
                     "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"))
                                 .frameOptions(f -> f.deny())
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));

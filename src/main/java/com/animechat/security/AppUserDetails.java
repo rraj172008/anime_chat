@@ -17,6 +17,7 @@ public class AppUserDetails implements UserDetails {
     private final String email;
     private final String passwordHash;
     private final Role role;
+    private final String avatarUrl;
 
     public AppUserDetails(User u) {
         this.id = u.getId();
@@ -24,11 +25,13 @@ public class AppUserDetails implements UserDetails {
         this.email = u.getEmail();
         this.passwordHash = u.getPasswordHash();
         this.role = u.getRole();
+        this.avatarUrl = u.getAvatarUrl();
     }
 
     public Long getId() { return id; }
     public String getEmail() { return email; }
     public Role getRole() { return role; }
+    public String getAvatarUrl() { return avatarUrl; }
 
     @Override public String getUsername() { return username; }
     @Override public String getPassword() { return passwordHash; }

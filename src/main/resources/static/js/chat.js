@@ -321,9 +321,10 @@
 
     /** Called after a reply is saved: refresh the sidebar and tell the memory panel to look for new facts. */
   function replied() {
-  App.sidebar.refresh();
-  document.dispatchEvent(new CustomEvent('chat:replied'));
-}
+    App.sidebar.refresh();
+    document.dispatchEvent(new CustomEvent('chat:replied'));
+  }
+
   async function send() {
     if (st.sending || ui.input.disabled) return;
     const text = ui.input.value.trim();
@@ -347,7 +348,7 @@
       msg.id = res.userMessage.id;
       appendMsg(res.reply);
       scrollBottom(true);
-            replied();              // new title and ordering
+      replied();              // new title and ordering
     } catch (e) {
       if (my !== token) return;
       hideTyping();
@@ -403,7 +404,7 @@
       hideTyping();
       appendMsg(res.reply);
       scrollBottom(true);
-            replied();
+      replied();
     } catch (e) {
       if (my !== token) return;
       hideTyping();

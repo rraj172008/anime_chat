@@ -87,7 +87,16 @@
 
   function init(me) {
     $('#profile-name').textContent = me.username;
-    $('#profile-avatar').textContent = me.username.charAt(0).toUpperCase();
+    const av = $('#profile-avatar');
+    av.replaceChildren();
+    if (me.avatarUrl) {
+      const img = el('img');
+      img.src = me.avatarUrl;
+      img.alt = '';
+      av.appendChild(img);
+    } else {
+      av.textContent = me.username.charAt(0).toUpperCase();
+    }
     if (me.role === 'ADMIN') $('#admin-link').classList.remove('hidden');
 
     $('#logout').addEventListener('click', async () => {

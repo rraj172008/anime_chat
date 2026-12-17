@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Your profile</title>
+  <meta name="theme-color" content="#13202a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="/css/chalk-theme.css">
+</head>
+<body>
+  <video class="bg-video" src="/video/bg.mp4" poster="/video/bg-poster.jpg"
+         autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="bg-veil"></div>
+
+  <main class="stage top">
+    <div class="profile-wrap">
+
+      <div class="profile-bar">
+        <a class="logo" href="/app.html">&larr; Anime Chat</a>
+        <button id="logout" class="btn btn-sm" type="button">Log out</button>
+      </div>
+
+      <!-- about you -->
+      <section class="panel wide" aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title">Your profile</h2>
+
+        <div class="avatar-block">
+          <div id="pf-avatar" class="avatar-xl" aria-label="Your picture"></div>
+          <div class="avatar-actions">
+            <button id="pf-upload" class="btn btn-sm" type="button">Upload picture</button>
+            <button id="pf-remove" class="btn btn-sm btn-danger" type="button">Remove</button>
+            <input id="pf-file" class="hidden" type="file" accept="image/*">
+          </div>
+          <p class="avatar-note">Any photo, at least 128 x 128 pixels. Big photos are shrunk automatically.</p>
+        </div>
+
+        <form id="profile-form" novalidate>
+          <div id="profile-error" class="form-error hidden" role="alert"></div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pf-username">Username</label>
+              <input class="input" id="pf-username" name="username" type="text" autocomplete="username" maxlength="30">
+              <div class="field-error" data-error-for="username"></div>
+            </div>
+            <div class="field">
+              <label for="pf-dob">Date of birth</label>
+              <input class="input" id="pf-dob" name="dateOfBirth" type="date" autocomplete="bday">
+              <div class="field-error" data-error-for="dateOfBirth"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pf-email">Email</label>
+              <input class="input" id="pf-email" name="email" type="email" autocomplete="email" maxlength="254">
+              <div class="field-error" data-error-for="email"></div>
+            </div>
+            <div class="field">
+              <label for="pf-phone">Phone (optional)</label>
+              <input class="input" id="pf-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210">
+              <div class="field-error" data-error-for="phone"></div>
+            </div>
+          </div>
+
+          <div id="pf-current-wrap" class="field hidden">
+            <label for="pf-current">Current password (needed to change your email)</label>
+            <input class="input" id="pf-current" name="currentPassword" type="password" autocomplete="current-password" maxlength="72">
+            <div class="field-error" data-error-for="currentPassword"></div>
+          </div>
+
+          <button id="pf-save" class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <!-- change password -->
+      <section class="panel wide" aria-labelledby="pw-title">
+        <h2 id="pw-title" class="section-title">Change password</h2>
+
+        <form id="pw-form" novalidate>
+          <div id="pw-error" class="form-error hidden" role="alert"></div>
+
+          <div class="field">
+            <label for="pw-current">Current password</label>
+            <input class="input" id="pw-current" name="currentPassword" type="password" autocomplete="current-password" maxlength="72">
+            <div class="field-error" data-error-for="currentPassword"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="pw-new">New password</label>
+              <input class="input" id="pw-new" name="newPassword" type="password" autocomplete="new-password" maxlength="72">
+              <p class="hint">8 to 72 characters.</p>
+              <div class="field-error" data-error-for="newPassword"></div>
+            </div>
+            <div class="field">
+              <label for="pw-confirm">Repeat new password</label>
+              <input class="input" id="pw-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="72">
+              <div class="field-error" data-error-for="confirm"></div>
+            </div>
+          </div>
+
+          <button id="pw-save" class="btn btn-primary" type="submit">Change password</button>
+          <p class="hint">Forgot it? Log out, then use "Forgot your password?" on the log in page.</p>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/bg.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>

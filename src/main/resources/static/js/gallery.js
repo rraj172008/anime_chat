@@ -9,23 +9,25 @@
   let query = '';
   let timer;
 
+  /** Placeholder "logos" while the list loads. */
   function skeletons() {
     const grid = $('#grid');
     grid.replaceChildren();
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 8; i++) {
       const c = el('div', 'card skeleton');
-      const body = el('div', 'card-body');
-      body.append(el('div', 'skel-line'), el('div', 'skel-line short'));
-      c.append(el('div', 'card-art'), body);
+      c.append(el('div', 'card-art'), el('div', 'skel-line'), el('div', 'skel-line short'));
       grid.appendChild(c);
     }
   }
 
+  /** One character as a small round "logo": picture, name, a tiny Chat button. */
   function card(ch, index) {
     const article = el('article', 'card');
-    article.style.animationDelay = Math.min(index, 8) * 40 + 'ms';
+    article.style.animationDelay = Math.min(index, 10) * 35 + 'ms';
 
-    const art = el('div', 'card-art tone-' + (ch.id % 6));
+    const art = el('button', 'card-art tone-' + (ch.id % 6));
+    art.type = 'button';
+    art.setAttribute('aria-label', 'Start chat with ' + ch.name);
     if (ch.imageUrl) {
       const img = el('img');
       img.src = ch.imageUrl;
@@ -35,24 +37,27 @@
     } else {
       art.appendChild(el('span', 'card-initial', ch.name.charAt(0).toUpperCase()));
     }
+
     const cap = el('div', 'card-cap');
     cap.append(el('h3', null, ch.name), el('span', null, ch.animeTitle));
-    art.appendChild(cap);
 
-    const body = el('div', 'card-body');
-    const btn = el('button', 'btn btn-primary', 'Start chat');
+    const btn = el('button', 'btn btn-mini', 'Chat');
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Start chat with ' + ch.name);
-    btn.addEventListener('click', () => start(ch, btn));
-    body.append(el('p', 'card-desc', ch.shortDescription), btn);
 
-    article.append(art, body);
+    const desc = el('p', 'card-desc', ch.shortDescription);
+
+    const go = () => start(ch, btn);
+    art.addEventListener('click', go);
+    btn.addEventListener('click', go);
+
+    article.append(art, cap, btn, desc);
     return article;
   }
 
   async function start(ch, btn) {
     btn.disabled = true;                     // prevents creating two conversations on a double click
-    btn.textContent = 'Starting...';
+    btn.textContent = '...';
     try {
       const conv = await api.post('/api/conversations', { characterId: ch.id });
       await App.sidebar.refresh();
@@ -61,7 +66,7 @@
       App.fail(e);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Start chat';
+      btn.textContent = 'Chat';
     }
   }
 
@@ -73,11 +78,11 @@
     if (!list.length) {
       note.textContent = '';
       grid.appendChild(el('div', 'empty-state',
-        query ? 'No characters match \u201c' + query + '\u201d.' : 'No characters are available yet. Check back soon.'));
+        query ? 'No characters match “' + query + '”.' : 'No characters are available yet. Check back soon.'));
       return;
     }
     note.textContent = query
-      ? list.length + (list.length === 1 ? ' result' : ' results') + ' for \u201c' + query + '\u201d'
+      ? list.length + (list.length === 1 ? ' result' : ' results') + ' for “' + query + '”'
       : '';
     list.forEach((ch, i) => grid.appendChild(card(ch, i)));
   }

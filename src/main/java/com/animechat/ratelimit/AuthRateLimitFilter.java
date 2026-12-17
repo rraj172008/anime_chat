@@ -9,28 +9,32 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.time.Duration;
 
-/** Per-IP limits on login, admin login and registration. Runs before CSRF and authentication. */
+/** Per-IP limits on login, admin login, registration and password recovery. Runs before CSRF and authentication. */
 public class AuthRateLimitFilter extends OncePerRequestFilter {
 
     private static final String LOGIN = "/api/auth/login";
     private static final String ADMIN_LOGIN = "/api/auth/admin-login";
     private static final String REGISTER = "/api/auth/register";
+    private static final String FORGOT = "/api/auth/forgot-password";
+    private static final String RESET = "/api/auth/reset-password";
 
     private final RateLimiter limiter;
     private final int loginPerMinute;
     private final int registerPerHour;
+    private final int recoveryPerHour;
 
-    public AuthRateLimitFilter(RateLimiter limiter, int loginPerMinute, int registerPerHour) {
+    public AuthRateLimitFilter(RateLimiter limiter, int loginPerMinute, int registerPerHour, int recoveryPerHour) {
         this.limiter = limiter;
         this.loginPerMinute = loginPerMinute;
         this.registerPerHour = registerPerHour;
+        this.recoveryPerHour = recoveryPerHour;
     }
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest req) {
         if (!"POST".equals(req.getMethod())) return true;
         String p = req.getRequestURI();
-        return !(p.equals(LOGIN) || p.equals(ADMIN_LOGIN) || p.equals(REGISTER));
+        return !(p.equals(LOGIN) || p.equals(ADMIN_LOGIN) || p.equals(REGISTER) || p.equals(FORGOT) || p.equals(RESET));
     }
 
     @Override
@@ -39,9 +43,16 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
         // getRemoteAddr() is the socket address, or the real client IP when forwarded headers are
         // enabled for a trusted proxy. X-Forwarded-For is never read here, because clients can forge it.
         String ip = req.getRemoteAddr();
-        RateLimiter.Result r = req.getRequestURI().equals(REGISTER)
-                ? limiter.tryAcquire("register:" + ip, registerPerHour, Duration.ofHours(1))
-                : limiter.tryAcquire("login:" + ip, loginPerMinute, Duration.ofMinutes(1));
+        String uri = req.getRequestURI();
+
+        RateLimiter.Result r;
+        if (uri.equals(REGISTER)) {
+            r = limiter.tryAcquire("register:" + ip, registerPerHour, Duration.ofHours(1));
+        } else if (uri.equals(FORGOT) || uri.equals(RESET)) {
+            r = limiter.tryAcquire("recover:" + ip, recoveryPerHour, Duration.ofHours(1));
+        } else {
+            r = limiter.tryAcquire("login:" + ip, loginPerMinute, Duration.ofMinutes(1));
+        }
 
         if (r.allowed()) {
             chain.doFilter(req, res);
