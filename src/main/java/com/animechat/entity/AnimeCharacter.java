@@ -17,7 +17,7 @@ public class AnimeCharacter {
     @Column(name = "anime_title", nullable = false, length = 150)
     private String animeTitle;
 
-    @Column(name = "image_filename", length = 500)
+    @Column(name = "image_filename", length = 100)
     private String imageFilename;
 
     @Column(name = "short_description", nullable = false, length = 300)
@@ -43,6 +43,12 @@ public class AnimeCharacter {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    @Column(name = "voice_name", length = 40)
+    private String voiceName;
+
+    @Column(name = "voice_style", length = 200)
+    private String voiceStyle;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
@@ -89,6 +95,10 @@ public class AnimeCharacter {
     public String getExampleDialogue() { return exampleDialogue; }
     public String getSystemPrompt() { return systemPrompt; }
     public boolean isActive() { return active; }
+    public String getVoiceName() { return voiceName; }
+    public String getVoiceStyle() { return voiceStyle; }
+    public boolean hasVoice() { return voiceName != null && !voiceName.isBlank(); }
+    public void setVoice(String name, String style) { this.voiceName = name; this.voiceStyle = style; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
 }

@@ -424,3 +424,62 @@ dialog.dlg::backdrop { background: rgba(0, 0, 0, .5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* =====================================================================
+   Voice: mic button, voice toggle, play button under character messages
+   ===================================================================== */
+
+.icon-btn {
+  flex: none; display: inline-grid; place-items: center;
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  color: var(--text); background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .34); border-radius: 50%;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.icon-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .26); border-color: var(--accent); }
+.icon-btn:focus-visible, .speak-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn:disabled { opacity: .45; cursor: not-allowed; }
+.icon-btn svg { display: block; }
+
+.composer-box .icon-btn { align-self: flex-end; }
+
+.mic-btn.listening {
+  color: #2a0f16; background: var(--rose); border-color: var(--rose);
+  animation: mic-pulse 1.3s ease-out infinite;
+}
+@keyframes mic-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 159, 176, .6); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 159, 176, 0); }
+}
+
+.voice-toggle[aria-pressed="true"] { color: var(--mint); border-color: rgba(174, 240, 212, .6); }
+
+/* play button sits next to the time under a character's bubble */
+.msg.char .msg-body {
+  display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 8px;
+}
+.msg.char .bubble { grid-column: 1 / -1; }
+.msg.char .msg-time { grid-column: 1; }
+.speak-btn {
+  grid-column: 2; display: inline-grid; place-items: center;
+  width: 26px; height: 26px; margin-top: 3px; padding: 0; cursor: pointer;
+  color: var(--text); background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%;
+}
+.speak-btn svg { width: 14px; height: 14px; }
+.speak-btn:hover { background: rgba(255, 255, 255, .3); border-color: var(--accent); }
+.speak-btn.playing { color: #2a170c; background: var(--accent); border-color: var(--accent); }
+.speak-btn.loading { animation: speak-load 1s ease-in-out infinite; }
+@keyframes speak-load { 50% { opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-btn.listening, .speak-btn.loading { animation: none; }
+}
+
+/* header voice switch shows its state in words */
+.voice-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  width: auto; height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px;
+}
+.voice-toggle[aria-pressed="false"] { color: var(--text-dim); }
+@media (max-width: 520px) { .voice-toggle .vt-label { display: none; } .voice-toggle { padding: 0 9px; } }

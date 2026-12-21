@@ -14,7 +14,7 @@
   let st = fresh();
 
   function fresh() {
-    return { id: null, conv: null, messages: [], hasMore: false, sending: false };
+    return { id: null, conv: null, messages: [], hasMore: false, sending: false, voice: false };
   }
 
   // ------------------------------------------------------------------ build (once)
@@ -38,7 +38,8 @@
     ui.infoBtn = el('button', 'btn btn-sm', 'About');
     ui.infoBtn.type = 'button';
     ui.infoBtn.setAttribute('aria-expanded', 'false');
-    head.append(ui.headAvatar, headText, ui.infoBtn);
+    ui.voiceBtn = el('button');
+    head.append(ui.headAvatar, headText, ui.voiceBtn, ui.infoBtn);
 
     // messages
     ui.scroll = el('div', 'msg-scroll');
@@ -67,9 +68,11 @@
     ui.input.rows = 1;
     ui.input.maxLength = MAX;
     ui.input.setAttribute('aria-label', 'Message');
+    ui.mic = el('button', 'icon-btn mic-btn');
+    ui.mic.type = 'button';
     ui.send = el('button', 'btn btn-primary', 'Send');
     ui.send.type = 'button';
-    box.append(ui.input, ui.send);
+    box.append(ui.input, ui.mic, ui.send);
 
     const meta = el('div', 'composer-meta');
     ui.counter = el('span');
@@ -90,6 +93,7 @@
     if (window.matchMedia('(min-width: 1200px)').matches) setInfo(true);
 
     // events
+    App.voice.bind({ mic: ui.mic, toggle: ui.voiceBtn, input: ui.input, send });
     ui.infoBtn.addEventListener('click', () => setInfo(!ui.wrap.classList.contains('info-open')));
     ui.send.addEventListener('click', send);
     ui.retryBtn.addEventListener('click', retryNow);
@@ -125,6 +129,8 @@
     updateCounter();
     ui.input.disabled = true;
     ui.send.disabled = true;
+    ui.mic.disabled = true;
+    App.voice.reset();
     ui.send.textContent = 'Send';
     ui.headName.textContent = '';
     ui.headSub.textContent = '';
@@ -159,6 +165,7 @@
   function close() {
     token++;
     st = fresh();
+    App.voice.reset();
   }
 
   /** Loads the conversation and its latest messages into `st`. Throws on failure. */
@@ -196,7 +203,8 @@
   function renderHeader() {
     ui.headAvatar.replaceChildren(App.avatar(st.conv.characterName, st.conv.characterImageUrl));
     ui.headName.textContent = st.conv.characterName;
-    ui.input.placeholder = 'Message ' + st.conv.characterName + '...';
+    ui.input.placeholder = window.matchMedia('(max-width: 520px)').matches
+      ? 'Message...' : 'Message ' + st.conv.characterName + '...';
   }
 
   function renderAll() {
@@ -227,6 +235,10 @@
     if (!isUser) row.appendChild(App.avatar(st.conv.characterName, st.conv.characterImageUrl, 'sm'));
     const body = el('div', 'msg-body');
     body.append(el('div', 'bubble', m.content), el('div', 'msg-time', fmtTime(m.createdAt)));
+    if (!isUser && m.id != null) {
+      row.dataset.mid = String(m.id);
+      if (st.voice) body.appendChild(App.voice.speakerButton(m.id));
+    }
     row.appendChild(body);
     return row;
   }
@@ -283,6 +295,7 @@
   function setSending(b) {
     st.sending = b;
     ui.send.disabled = b || !st.conv || !st.conv.characterAvailable;
+    ui.mic.disabled = ui.send.disabled;
     ui.send.textContent = b ? 'Sending' : 'Send';
   }
 
@@ -290,6 +303,7 @@
     const ok = st.conv.characterAvailable;
     ui.input.disabled = !ok;
     ui.send.disabled = !ok || st.sending;
+    ui.mic.disabled = ui.send.disabled;
     ui.notice.classList.toggle('hidden', ok);
     ui.notice.textContent = ok ? '' :
       'This character is no longer available, so this conversation is read-only. You can start a new chat with another character.';
@@ -348,6 +362,7 @@
       msg.id = res.userMessage.id;
       appendMsg(res.reply);
       scrollBottom(true);
+      App.voice.onReply(res.reply, st.voice);
       replied();              // new title and ordering
     } catch (e) {
       if (my !== token) return;
@@ -404,6 +419,7 @@
       hideTyping();
       appendMsg(res.reply);
       scrollBottom(true);
+      App.voice.onReply(res.reply, st.voice);
       replied();
     } catch (e) {
       if (my !== token) return;
@@ -452,8 +468,20 @@
       detail = await api.get('/api/characters/' + conv.characterId);
     } catch (e) { /* hidden or removed character: show what we have */ }
     if (my !== token) return;
+    st.voice = Boolean(detail && detail.voiceEnabled);
+    App.voice.setAvailable(st.voice);
+    addSpeakers();
     renderInfo(conv, detail);
     document.dispatchEvent(new CustomEvent('chat:opened', { detail: { conversation: conv } }));
+  }
+
+  /** Adds a play button to character messages that were drawn before we knew the character has a voice. */
+  function addSpeakers() {
+    if (!st.voice) return;
+    ui.list.querySelectorAll('.msg.char[data-mid]').forEach((row) => {
+      if (row.querySelector('.speak-btn')) return;
+      row.querySelector('.msg-body').appendChild(App.voice.speakerButton(row.dataset.mid));
+    });
   }
 
   function section(title, text) {

@@ -2,6 +2,7 @@ package com.animechat.service;
 
 import com.animechat.dto.*;
 import com.animechat.entity.AnimeCharacter;
+import com.animechat.ai.VoiceCatalog;
 import com.animechat.exception.ApiException;
 import com.animechat.repository.CharacterRepository;
 import org.springframework.data.domain.Sort;
@@ -63,6 +64,7 @@ public class CharacterService {
                 r.personalityTraits().trim(), r.background().trim(), r.speakingStyle().trim(),
                 r.behaviourInstructions().trim(), r.exampleDialogue().trim(), r.systemPrompt().trim(),
                 r.active() == null || r.active());
+        applyVoice(c, r);
         return AdminCharacterResponse.from(repo.saveAndFlush(c));
     }
 
@@ -73,6 +75,7 @@ public class CharacterService {
                 r.personalityTraits().trim(), r.background().trim(), r.speakingStyle().trim(),
                 r.behaviourInstructions().trim(), r.exampleDialogue().trim(), r.systemPrompt().trim(),
                 r.active() == null || r.active());
+        applyVoice(c, r);
         return AdminCharacterResponse.from(repo.saveAndFlush(c));
     }
 
@@ -116,6 +119,16 @@ public class CharacterService {
 
     private AnimeCharacter find(Long id) {
         return repo.findById(id).orElseThrow(CharacterService::notFound);
+    }
+
+    /** Stores the optional voice. A blank voice name means the character is text only. */
+    private static void applyVoice(AnimeCharacter c, CharacterRequest r) {
+        String voice = r.voiceName() == null ? "" : r.voiceName().trim();
+        String style = r.voiceStyle() == null ? "" : r.voiceStyle().replaceAll("\\s+", " ").trim();
+        if (!voice.isEmpty() && !VoiceCatalog.isValid(voice)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Unknown voice");
+        }
+        c.setVoice(voice.isEmpty() ? null : voice, style.isEmpty() || voice.isEmpty() ? null : style);
     }
 
     private static ApiException notFound() {

@@ -31,4 +31,8 @@ public record CharacterRequest(
         @NotBlank(message = "System prompt is required")
         @Size(max = 8000, message = "System prompt must be at most 8000 characters") String systemPrompt,
 
-        Boolean active) {}
+        Boolean active,
+
+        @Size(max = 40, message = "Voice name is too long") String voiceName,
+
+        @Size(max = 200, message = "Voice style must be at most 200 characters") String voiceStyle) {}

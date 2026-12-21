@@ -139,6 +139,70 @@
       g.appendChild(err);
       wrap.appendChild(g);
     });
+    buildVoiceFields(wrap);
+  }
+
+  // ---------- voice (optional) ----------
+  let voiceCtx = null;
+  let voiceSrc = null;
+
+  function buildVoiceFields(wrap) {
+    const g = el('div', 'field');
+    g.appendChild(el('label', null, 'Voice (optional)'));
+    const sel = el('select', 'input');
+    sel.id = 'f-voiceName';
+    sel.appendChild(new Option('No voice (text only)', ''));
+    g.appendChild(sel);
+    g.appendChild(el('div', 'hint', 'Built-in voices. Leave on "No voice" to keep this character text only.'));
+
+    const g2 = el('div', 'field');
+    g2.appendChild(el('label', null, 'Voice style (optional)'));
+    const style = el('input', 'input');
+    style.id = 'f-voiceStyle';
+    style.type = 'text';
+    style.maxLength = 200;
+    style.placeholder = 'e.g. calm, low, serious, few words';
+    g2.appendChild(style);
+
+    const row = el('div', 'field');
+    const prev = el('button', 'btn btn-sm', 'Preview voice');
+    prev.type = 'button';
+    prev.id = 'voice-preview';
+    prev.addEventListener('click', previewVoice);
+    row.appendChild(prev);
+
+    wrap.append(g, g2, row);
+
+    api.get('/api/voice/voices').then((list) => {
+      list.forEach((v) => sel.appendChild(new Option(v.name + ' - ' + v.tone, v.name)));
+      if (current && current.voiceName) sel.value = current.voiceName;
+    }).catch(() => { /* the form still works without voices */ });
+  }
+
+  async function previewVoice() {
+    const voice = $('#f-voiceName').value;
+    if (!voice) { toast('Choose a voice first', true); return; }
+    const btn = $('#voice-preview');
+    btn.disabled = true;
+    try {
+      const q = 'voice=' + encodeURIComponent(voice) + '&style=' + encodeURIComponent($('#f-voiceStyle').value.trim());
+      const res = await fetch('/api/admin/voice/preview?' + q, { credentials: 'same-origin' });
+      if (!res.ok) {
+        const j = await res.json().catch(() => null);
+        throw new api.ApiError(res.status, (j && j.error) || 'Could not create the preview');
+      }
+      const data = await res.arrayBuffer();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      voiceCtx = voiceCtx || new AC();
+      if (voiceCtx.state === 'suspended') await voiceCtx.resume();
+      const buf = await new Promise((ok, bad) => voiceCtx.decodeAudioData(data, ok, bad));
+      if (voiceSrc) { try { voiceSrc.stop(); } catch (_) { /* done */ } }
+      voiceSrc = voiceCtx.createBufferSource();
+      voiceSrc.buffer = buf;
+      voiceSrc.connect(voiceCtx.destination);
+      voiceSrc.start();
+    } catch (e) { fail(e); }
+    finally { btn.disabled = false; }
   }
 
   function setError(k, msg) {
@@ -154,6 +218,8 @@
     $('#form-error').classList.add('hidden');
     FIELDS.forEach((f) => { setError(f.k, ''); $('#f-' + f.k).value = c ? c[f.k] : ''; });
     $('#f-active').checked = c ? c.active : true;
+    $('#f-voiceName').value = c && c.voiceName ? c.voiceName : '';
+    $('#f-voiceStyle').value = c && c.voiceStyle ? c.voiceStyle : '';
     renderImage();
     show('edit');
     window.scrollTo(0, 0);
@@ -179,7 +245,7 @@
   $('#char-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('#form-error').classList.add('hidden');
-    const body = { active: $('#f-active').checked };
+    const body = { active: $('#f-active').checked, voiceName: $('#f-voiceName').value, voiceStyle: $('#f-voiceStyle').value.trim() };
     let ok = true;
     FIELDS.forEach((f) => {
       const v = $('#f-' + f.k).value.trim();
