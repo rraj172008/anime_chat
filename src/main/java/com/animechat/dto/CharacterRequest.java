@@ -33,6 +33,6 @@ public record CharacterRequest(
 
         Boolean active,
 
-        @Size(max = 40, message = "Voice name is too long") String voiceName,
+        @Size(max = 120, message = "Voice name or ID is too long") String voiceName,
 
         @Size(max = 200, message = "Voice style must be at most 200 characters") String voiceStyle) {}

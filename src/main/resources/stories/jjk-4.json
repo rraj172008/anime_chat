@@ -1,0 +1,98 @@
+{
+ "slug": "jjk-4",
+ "universe": "jjk",
+ "part": 4,
+ "title": "Under Yasohachi Bridge",
+ "blurb": "A ghost story about a bridge, three first years, and a boy who has always held back.",
+ "art": [
+  {
+   "art": "storm-bridge",
+   "prompt": "a huge suspension bridge at night in rain, city lights behind"
+  },
+  {
+   "art": "cursed-shrine",
+   "prompt": "a crimson otherworldly space with dead trees beneath a bridge"
+  },
+  {
+   "art": "void-domain",
+   "prompt": "an ocean of liquid shadow with animals made of darkness rising out of it, faint light"
+  }
+ ],
+ "intro": "Years ago students used to jump off this bridge at night as a dare. Now, one after another, they are being killed at their own front doors. And Megumi has found out that his sister, who has been asleep for more than a year, was there with them.",
+ "opening": {
+  "speaker": "Megumi",
+  "line": "This is above our grade. I'm going to take you all home. Then I'm going to come back."
+ },
+ "question1": "He is an extremely poor liar.",
+ "choices1": [
+  {
+   "label": "\"You are not going alone, and you know it.\"",
+   "trust": true,
+   "speaker": "Megumi",
+   "line": "...I ought to have known. You're as bad as Itadori. Fine. Then I'm glad it's you."
+  },
+  {
+   "label": "Pretend to believe him, then follow with the others",
+   "trust": true,
+   "speaker": "Nobara",
+   "line": "Did he honestly think that would work? I've been waiting behind this bush for TEN minutes."
+  },
+  {
+   "label": "Go home like he asked",
+   "trust": false,
+   "speaker": "Yuji",
+   "line": "Hey, grab your coat. We're going after him. You're coming, right? Of course you're coming."
+  }
+ ],
+ "middle": "Beneath the bridge there is a second, wrong bridge with a red sky. While Yuji and Nobara deal with two brothers who turned up uninvited, you and Megumi fall further, and land in front of something that is holding one of the fingers in its chest. It snaps its own, and you go through a wall.",
+ "middleLine": {
+  "speaker": "Megumi",
+  "line": "Always the same. I plan for losing. I always leave a way out in which I die and everyone else lives."
+ },
+ "talk": {
+  "speaker": "Megumi",
+  "opener": "You're hurt. You should have run. Why are you still here?",
+  "brief": "Lying in the rubble before a special grade curse. The player is a classmate who refused to leave you. You are reserved, self critical and exhausted, and about to understand that you have been holding yourself back.",
+  "fallback": "...Be greedier, huh. Gojo said that to me too. All right. Stand behind me."
+ },
+ "action": {
+  "type": "mash",
+  "label": "Get up. Get up!",
+  "hit": "Your knees are arguing with you, and you win the argument. The curse turns its head toward you, curious, and behind its back Megumi starts, very quietly, to laugh.",
+  "miss": "You manage it only as far as one elbow. It is enough. The curse looks at you rather than at him, and it is the last mistake it makes with its feet on solid ground."
+ },
+ "climax": "Megumi is standing. He has blood in his eye, and he is smiling like somebody who has just put down a very heavy bag. He puts his hands together in a shape you have never seen. All of the shadows in the room lean in to listen.",
+ "climaxLine": {
+  "speaker": "Megumi",
+  "line": "Forget the plan. Forget how it's supposed to look. Incomplete, awkward, I don't care. Domain Expansion."
+ },
+ "question2": "The floor becomes a sea of shadow. It is unfinished, and it is wobbling.",
+ "choices2": [
+  {
+   "label": "Step into the shadow and trust it to hold you",
+   "good": true
+  },
+  {
+   "label": "Shout to him where the enemy is standing",
+   "good": true
+  },
+  {
+   "label": "Look for the exit",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Chimera",
+   "text": "Toads, dogs, wings, and ten different Megumis rise out of the black water. The curse cannot tell which is real. You can: he is the one who is laughing. When it is over he lies on his back in the rain. \"That,\" he says, \"was terrible. I want to do it again.\""
+  },
+  "silver": {
+   "title": "Four Umbrellas",
+   "text": "Yuji and Nobara are sitting on the riverbank, blue with bruises, arguing about breakfast. You drop Megumi next to them. No one says very much. It is raining, and somebody has bought four umbrellas."
+  },
+  "bronze": {
+   "title": "The Exit",
+   "text": "You find the way out, and wait there, and he comes through it on his own two feet with something new in his face. \"I am all right,\" he says. You believe him. You just wish that you had seen it happen."
+  }
+ }
+}

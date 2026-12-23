@@ -1,0 +1,98 @@
+{
+ "slug": "jjk-2",
+ "universe": "jjk",
+ "part": 2,
+ "title": "Three in Tokyo",
+ "blurb": "New school, new uniform, and a girl from the countryside with a hammer.",
+ "art": [
+  {
+   "art": "neon-crossing",
+   "prompt": "a huge neon city crossing at night in light rain, reflections"
+  },
+  {
+   "art": "subway-deep",
+   "prompt": "a dark abandoned concrete building interior with green haze and pillars"
+  },
+  {
+   "art": "neon-crossing",
+   "prompt": "a warm small restaurant street in the city at night, neon lights"
+  }
+ ],
+ "intro": "Your first day as a student sorcerer. Gojo is ninety minutes late and is wearing sunglasses at night. Your fourth classmate has just arrived from the countryside, has already argued with a modelling scout, and is now examining the three of you the way one examines fruit.",
+ "opening": {
+  "speaker": "Nobara",
+  "line": "So these are the boys. One looks like he eats boogers, and the other one looks like he sets fire to seagulls. And what is your deal?"
+ },
+ "question1": "She is waiting.",
+ "choices1": [
+  {
+   "label": "\"I am the normal one.\"",
+   "trust": true,
+   "speaker": "Nobara",
+   "line": "Ha! That's what every weirdo says. All right, you can carry my shopping."
+  },
+  {
+   "label": "\"I like your hammer.\"",
+   "trust": true,
+   "speaker": "Nobara",
+   "line": "...Finally, somebody with taste. You're now my favourite. Don't let it go to your head."
+  },
+  {
+   "label": "Say nothing and look at Megumi for help",
+   "trust": false,
+   "speaker": "Nobara",
+   "line": "Don't look at HIM. He's made out of the same cardboard as you."
+  }
+ ],
+ "middle": "Gojo promised you a nice evening in Roppongi. What you get is an abandoned building with something living inside. Nobara and Yuji go in first. A few minutes later you hear a hammer, some very bad language, and then nothing at all.",
+ "middleLine": {
+  "speaker": "Gojo",
+  "line": "Off you go, then! This is a test of whether you're crazy enough. I'll be out here, being handsome."
+ },
+ "talk": {
+  "speaker": "Gojo",
+  "opener": "Not going in yet? Then ask me something. I'm in a generous mood.",
+  "brief": "Outside an abandoned building during a training exercise. The player is a first year student. You are the strongest sorcerer alive, playful, vain and teasing, but you truly care about your students.",
+  "fallback": "Good answer! Wrong, but good. Now go, before Nobara takes all the credit."
+ },
+ "action": {
+  "type": "timing",
+  "label": "Throw her the hammer!",
+  "hit": "The curse is holding a boy hostage and has backed Nobara into a corner. You slide the hammer across the floor, and it lands under her heel. She flips it up without looking down. Three nails. One bang.",
+  "miss": "It bounces off a pillar. Yuji puts his hand straight through a wall, picks it up and hands it over like a waiter. \"You dropped this,\" he says. The curse is as confused as you are."
+ },
+ "climax": "The little curse in the corner is trying to escape through the ceiling. Behind you the rescued boy is shaking so badly that his teeth are chattering. Nobara is dusting herself off as if nothing had happened, but her hands are not entirely steady either.",
+ "climaxLine": {
+  "speaker": "Nobara",
+  "line": "I am NOT shaken. In my village there was someone very special to me, and people drove her out. I came here so that I never have to become like them. That's all."
+ },
+ "question2": "Gojo is calling from the street that dinner is on him.",
+ "choices2": [
+  {
+   "label": "Walk the boy home first, all together",
+   "good": true
+  },
+  {
+   "label": "Give Nobara your jacket and say nothing about it",
+   "good": true
+  },
+  {
+   "label": "Race ahead to get the best seat",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Fancy Dinner",
+   "text": "You take the boy to his door. His mother cannot stop bowing. It is after midnight when you finally sit down to eat, Yuji and Nobara fight over the last piece of tuna, and Megumi almost smiles. Gojo takes a photo of it as evidence."
+  },
+  "silver": {
+   "title": "The Jacket",
+   "text": "She wears it for the rest of the evening without mentioning it even once. The next day it is hanging on your door handle, washed and ironed, with a brand new button. Never, ever tell anyone."
+  },
+  "bronze": {
+   "title": "Best Seat",
+   "text": "You get the window seat. It is a lovely view of the three of them coming up the street an hour later, soaked, laughing at something you will never quite be able to have explained to you."
+  }
+ }
+}

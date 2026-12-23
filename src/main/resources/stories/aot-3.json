@@ -1,0 +1,93 @@
+{
+ "slug": "aot-3",
+ "universe": "aot",
+ "part": 3,
+ "title": "The Boulder of Trost",
+ "blurb": "A hole in the Wall. A rock big enough to fill it. And one impossible plan.",
+ "art": [
+  {
+   "art": "walls-breach",
+   "prompt": "a besieged walled city with a broken gate, smoke columns, dawn light through dust"
+  },
+  {
+   "art": "walls-dusk",
+   "prompt": "city rooftops below a giant wall, soldiers standing in line on the roofs at sunrise"
+  },
+  {
+   "art": "crater-dawn",
+   "prompt": "a gigantic boulder blocking a broken stone gate, dust and golden sunrise"
+  }
+ ],
+ "intro": "Trost has fallen, but it is not finished. On top of the Wall, Commander Pixis tells a thousand frightened soldiers that humanity has a weapon now. The weapon is fifteen years old, his name is Eren, and he looks as if he may be sick.",
+ "opening": {
+  "speaker": "Armin",
+  "line": "Eren can lift the boulder and seal the gate. But he needs time, and time means people standing between him and them."
+ },
+ "question1": "Volunteers are being chosen for the escort squad.",
+ "choices1": [
+  {
+   "label": "Step forward first",
+   "trust": true,
+   "speaker": "Armin",
+   "line": "I hoped it would be you. No. I hoped it would be nobody. But I'm glad it's you."
+  },
+  {
+   "label": "Ask Armin how the plan could fail, and fix it together",
+   "trust": true,
+   "speaker": "Armin",
+   "line": "You're right, the east street is too narrow. We'll draw them to the corner instead. Good, that's good!"
+  },
+  {
+   "label": "Say the plan is madness",
+   "trust": false,
+   "speaker": "Armin",
+   "line": "It is. I ran the numbers four times. It's still the only plan where we all have a tomorrow."
+  }
+ ],
+ "middle": "It starts badly. Eren, inside a body fifteen metres high, does not know friend from enemy. He sits slumped against the boulder while titans turn toward the noise. Armin is already running across the roofs with a blade in his hand.",
+ "middleLine": {
+  "speaker": "Armin",
+  "line": "I'm going to wake him up. Please, keep them off me for one minute. Only one!"
+ },
+ "talk": null,
+ "action": {
+  "type": "sequence",
+  "label": "Draw them away from Armin!",
+  "hit": "Left, over the chimney, down, up again. Three giants turn after you like dogs after a cart. Behind you Armin is shouting about the world outside the Walls, and a huge green eye slowly opens.",
+  "miss": "You draw off two, but a third turns back. Mikasa drops out of the sun like a hammer and ends the problem. \"One minute,\" she says. \"Not one second less.\""
+ },
+ "climax": "The boulder rises. Each step cracks the street. Soldiers are running on the ground beside Eren, on foot, with no gear, simply so the giants will look at them instead of him. The gate is fifty metres away.",
+ "climaxLine": {
+  "speaker": "Mikasa",
+  "line": "They're giving everything they have down there. What are you giving?"
+ },
+ "question2": "One last giant steps into Eren's path.",
+ "choices2": [
+  {
+   "label": "Run on the ground with the others and make it look at you",
+   "good": true
+  },
+  {
+   "label": "Strike from above while the others distract it",
+   "good": true
+  },
+  {
+   "label": "Wait on the roof for reinforcements",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The First Victory",
+   "text": "The boulder drops into place with a sound like the end of an argument. For the first time in a hundred years, humanity has taken something back. Someone fires a yellow flare, and grown soldiers sit down in the street and cry."
+  },
+  "silver": {
+   "title": "Sealed",
+   "text": "The hole is closed. You find Eren steaming and half asleep with Armin holding him up on one side, so you take the other. Together you walk toward the lift."
+  },
+  "bronze": {
+   "title": "From the Rooftop",
+   "text": "The gate is sealed without you. In the evening a lieutenant reads the list of names aloud, and you stand very straight, because it is the only thing left that you can do for them."
+  }
+ }
+}

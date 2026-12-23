@@ -1,0 +1,93 @@
+{
+ "slug": "jjk-3",
+ "universe": "jjk",
+ "part": 3,
+ "title": "Best Friend, Apparently",
+ "blurb": "The Exchange Event. A forest, two schools, and one enormous man with one important question.",
+ "art": [
+  {
+   "art": "deep-woods",
+   "prompt": "a bright green forest with a river and old stone steps, summer"
+  },
+  {
+   "art": "giant-forest",
+   "prompt": "a forest clearing torn by huge roots and splintered trunks"
+  },
+  {
+   "art": "cursed-shrine",
+   "prompt": "a crimson forest shrine under a dark veil in the sky"
+  }
+ ],
+ "intro": "Tokyo against Kyoto, one forest, and points for every curse you catch. Your team has barely crossed the stream when a tree falls over, then another, and through the gap walks the largest student you have ever seen, without a shirt, entirely calm.",
+ "opening": {
+  "speaker": "Todo",
+  "line": "I have one question for you. What kind of person is your type? Think carefully. Boring answers make me sad, and when I'm sad, I break things."
+ },
+ "question1": "Yuji looks at you. You look at Yuji.",
+ "choices1": [
+  {
+   "label": "Answer with total honesty",
+   "trust": true,
+   "speaker": "Todo",
+   "line": "...MAGNIFICENT. I can see it now! All of us, in the same middle school, sharing a melon bread! You're my BEST FRIENDS!"
+  },
+  {
+   "label": "\"Someone who would not break our trees.\"",
+   "trust": true,
+   "speaker": "Todo",
+   "line": "Kind to nature! A person of principle. I weep. I shall weep AFTER I have hit you."
+  },
+  {
+   "label": "Run",
+   "trust": false,
+   "speaker": "Todo",
+   "line": "Running IS an answer. It's a boring one. Come back here, my boring friend!"
+  }
+ ],
+ "middle": "It turns out that Todo is an excellent teacher, if you survive the lesson. Yuji's punch arrives twice, because his cursed energy is late, and Todo is furious about it, in the way other people get furious over wasted food. Then the sky turns black. A veil. That was not part of the event.",
+ "middleLine": {
+  "speaker": "Todo",
+  "line": "Brother! Don't split your mind into feet, belly and fist. You exist with your ENTIRE self! Now show me!"
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Strike at the perfect instant!",
+  "hit": "For one millionth of a second everything lines up, and black lightning cracks across the clearing. Yuji stares at his fist. Todo is openly weeping with pride. The forest giant in front of you takes one step back.",
+  "miss": "You are a hair too early, but Yuji is not. Black sparks, a sound like the sky tearing, and Todo's applause. \"YOU SET THE RHYTHM FOR HIM!\" he tells you. Did you? You will take it."
+ },
+ "climax": "The special grade that has broken in speaks inside your head, in a voice like leaves. It says that it is fighting for the trees, the sea and the sky. Todo claps his hands, and suddenly he and the enemy have swapped places. He claps again. Nobody on this field knows where they are any more, except him.",
+ "climaxLine": {
+  "speaker": "Todo",
+  "line": "My technique swaps positions when I clap. Trust it with your life, and don't think! Can you do that, best friend?"
+ },
+ "question2": "You are about to be swapped straight into the path of the attack.",
+ "choices2": [
+  {
+   "label": "Do not hesitate. Swing at empty air",
+   "good": true
+  },
+  {
+   "label": "Clap as well, to confuse the enemy",
+   "good": true
+  },
+  {
+   "label": "Duck",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Boogie Woogie",
+   "text": "You swing at nothing, and then suddenly there is something there. You clap, he claps, Yuji claps; the enemy no longer has any idea what is real. Above you the veil tears open, and Gojo looks down, stretching his fingers. \"Good work, you three,\" he says. \"Now stand back a bit.\""
+  },
+  "silver": {
+   "title": "Melon Bread",
+   "text": "You win. Todo carries both of you out of the forest, one under each arm, telling everyone about the school days you never shared. By the second time he tells it, you can nearly remember them."
+  },
+  "bronze": {
+   "title": "A Baseball Match",
+   "text": "You ducked at precisely the wrong moment and spent the finale in a bush. Luckily the second day of the event is baseball. Todo is hit in the face by the first ball. Every single person on both teams says, \"Nice pitch.\""
+  }
+ }
+}

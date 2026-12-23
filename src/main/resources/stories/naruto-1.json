@@ -1,0 +1,93 @@
+{
+ "slug": "naruto-1",
+ "universe": "naruto",
+ "part": 1,
+ "title": "The Bell Test",
+ "blurb": "Two bells, four students, one teacher who is always late.",
+ "art": [
+  {
+   "art": "leaf-village",
+   "prompt": "a sunny ninja village below a sandstone cliff, red roofs and green trees, morning"
+  },
+  {
+   "art": "deep-woods",
+   "prompt": "a training ground in a bright forest clearing with three wooden posts and a river"
+  },
+  {
+   "art": "leaf-village",
+   "prompt": "late golden afternoon over a peaceful village of tiled roofs"
+  }
+ ],
+ "intro": "You are the extra. Teams have three students, but the academy had one graduate left over, so today Team Seven has you as well. It is four hours past the meeting time when a silver-haired man finally strolls up with a book in his hand.",
+ "opening": {
+  "speaker": "Kakashi",
+  "line": "Sorry, a black cat crossed my path, so I had to take the long way. Now then. Take a bell from me before noon, or go back to the academy."
+ },
+ "question1": "There are only two bells. Naruto is already yelling.",
+ "choices1": [
+  {
+   "label": "Whisper: \"We should do this together.\"",
+   "trust": true,
+   "speaker": "Sakura",
+   "line": "Together? But there are only two... wait. Why ARE there only two?"
+  },
+  {
+   "label": "Watch how Kakashi moves before doing anything",
+   "trust": true,
+   "speaker": "Sasuke",
+   "line": "You are studying him as well. Fine. You may be less useless than you look."
+  },
+  {
+   "label": "Charge in right behind Naruto",
+   "trust": false,
+   "speaker": "Naruto",
+   "line": "YEAH! Finally somebody who gets it! ...Why are we both upside down in a tree?"
+  }
+ ],
+ "middle": "An hour later Naruto is tied to a post, Sakura has fainted once, and Sasuke is buried up to his neck. Kakashi turns a page. He has not looked up from the book even once, and it is starting to feel personal.",
+ "middleLine": {
+  "speaker": "Naruto",
+  "line": "I'm not hungry! I can do this all day! Believe m-- ...okay, that was my stomach."
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Grab for a bell!",
+  "hit": "Your fingers close around cold metal for half a second. It rings. Kakashi closes his book, and that is the first time all day that he looks at you properly.",
+  "miss": "You catch a sleeve, a shadow, and finally a log wearing a flak vest. Kakashi is behind you. \"Better,\" he says. \"Still a log, though.\""
+ },
+ "climax": "Time is up. Kakashi hands out three lunch boxes and gives strict orders: nobody feeds Naruto. Break the rule and you all fail. Then he vanishes. Naruto looks at the ground and insists loudly that he is fine.",
+ "climaxLine": {
+  "speaker": "Sasuke",
+  "line": "He will be useless this afternoon if he does not eat. I am only being practical."
+ },
+ "question2": "The lunch box is warm in your hands.",
+ "choices2": [
+  {
+   "label": "Share your food with Naruto",
+   "good": true
+  },
+  {
+   "label": "Follow the rule exactly",
+   "good": false
+  },
+  {
+   "label": "Get all three of you to give him a little",
+   "good": true
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "You Pass",
+   "text": "Thunder, smoke, and Kakashi's face an inch from yours. \"You broke the rule,\" he says, and then his eye curves into a smile. \"People who abandon their friends are worse than rule breakers. You pass. All four of you.\""
+  },
+  "silver": {
+   "title": "Four Halves of a Lunch",
+   "text": "It is messy, half of the rice ends up on Naruto's face, and Kakashi passes you with a sigh. \"Not smart,\" he says. \"But not alone. I can work with that.\""
+  },
+  "bronze": {
+   "title": "By the Book",
+   "text": "Kakashi looks at the closed lunch box for a long time. \"In our world, those who break rules are called trash,\" he says. \"But there is something worse.\" You get another chance tomorrow. Bring lunch."
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "jjk-5",
+ "universe": "jjk",
+ "part": 5,
+ "title": "Shibuya: Last Train",
+ "blurb": "Halloween night. Thousands of people underground. And the strongest man alive has just disappeared.",
+ "art": [
+  {
+   "art": "neon-crossing",
+   "prompt": "a neon city crossing in October night, crowds as small silhouettes, a dark dome in the sky"
+  },
+  {
+   "art": "subway-deep",
+   "prompt": "an abandoned deep subway platform with green haze and flickering lamps"
+  },
+  {
+   "art": "storm-bridge",
+   "prompt": "a broken city skyline at dawn after a night of battle, smoke and pale light"
+  }
+ ],
+ "intro": "At seven o'clock a curtain falls over Shibuya. People can come in, and they cannot get out, and all of them are shouting the same name: bring us Satoru Gojo. At nine, over the radio, somebody says very quietly that Gojo has been sealed.",
+ "opening": {
+  "speaker": "Nanami",
+  "line": "Take a breath. I dislike overtime as much as anyone. However, tonight it cannot be avoided. Is your equipment in order?"
+ },
+ "question1": "There are hundreds of ordinary people trapped on the stairs.",
+ "choices1": [
+  {
+   "label": "Lead them up to the street first",
+   "trust": true,
+   "speaker": "Nanami",
+   "line": "Correct. That is the job. The rest is merely noise. I will clear the way for you."
+  },
+  {
+   "label": "Work out how the curtain is anchored",
+   "trust": true,
+   "speaker": "Nanami",
+   "line": "On a rooftop. Of course. You have just saved us an hour. I shall put it in my report."
+  },
+  {
+   "label": "Head straight down after Gojo",
+   "trust": false,
+   "speaker": "Nanami",
+   "line": "And be the second hostage? No. Adults go first. You are still a child, whether you like it or not."
+  }
+ ],
+ "middle": "Platform five floors below ground. The lamps are flickering. Yuji got here before you, and he is standing in the middle of what is left, holding something very small, a box covered in eyes that has sunk right into the concrete. Nobody can lift it. Your teacher is inside.",
+ "middleLine": {
+  "speaker": "Yuji",
+  "line": "He's in there. He is RIGHT there. And I can't even move it. What are we supposed to do without him?"
+ },
+ "talk": null,
+ "action": {
+  "type": "sequence",
+  "label": "Guide the last survivors through the tunnel!",
+  "hit": "Left at the kiosk, through the service door, up, and up again. Thirty-one people come out into the cold air behind you. A small boy dressed as a pumpkin gives you his entire bag of sweets.",
+  "miss": "One wrong turn costs you three minutes in the dark. Then there is a calm voice, and a torch, and a tie wrapped around a fist. \"This way, please,\" says Nanami. \"Mind the step.\""
+ },
+ "climax": "It is the longest night of all your lives. When you find Yuji again just before dawn, he is on his knees. He has lost people tonight. So have you. He is not hurt in any way that you can see, and he is not getting up.",
+ "climaxLine": {
+  "speaker": "Yuji",
+  "line": "Every time I try to save someone... maybe I was never meant to be here in the first place."
+ },
+ "question2": "What do you do?",
+ "choices2": [
+  {
+   "label": "Kneel in front of him, and stay",
+   "good": true
+  },
+  {
+   "label": "Tell him about the thirty-one people who got out",
+   "good": true
+  },
+  {
+   "label": "Tell him that there is no time for this",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Just a Cog",
+   "text": "He is quiet for a very long time. \"Then I will keep going,\" he says at last. \"It does not need to mean something. I will just keep doing it.\" Todo is standing behind you, one hand gone, still clapping in his heart. The sun comes up all the same."
+  },
+  "silver": {
+   "title": "Pumpkin",
+   "text": "You give him one of the sweets from the pumpkin boy. He looks at it as if it were a letter from another country. Then he eats it, and wipes his face, and holds out his hand so that you can pull him up."
+  },
+  "bronze": {
+   "title": "No Time",
+   "text": "You are right. There is no time. He gets up, because he always gets up, and goes on ahead of you into the grey light. You would give a great deal to have said it differently."
+  }
+ }
+}

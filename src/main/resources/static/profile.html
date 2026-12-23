@@ -3,26 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anime Chat | Your profile</title>
-  <meta name="theme-color" content="#13202a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&display=swap">
-  <link rel="stylesheet" href="/css/chalk-theme.css">
+  <title>Anime Chat | Profile</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
 </head>
 <body>
-  <video class="bg-video" src="/video/bg.mp4" poster="/video/bg-poster.jpg"
-         autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="bg-veil"></div>
-
-  <main class="stage top">
+  <div class="backdrop"><div class="pic on art-roof"></div></div>
+  <canvas class="fx" data-fx="motes"></canvas>
+  <header class="bar">
+    <a class="emblem" href="/hub.html" data-emblem><span>Anime Chat</span></a>
+    <nav aria-label="Main"><a href="/app.html">Chat</a><a href="/story-mode.html">Story mode</a><a href="/dashboard.html">Dashboard</a><button id="logout" class="navlink" type="button">Log out</button></nav>
+  </header>
+  <main>
     <div class="profile-wrap">
-
-      <div class="profile-bar">
-        <a class="logo" href="/app.html">&larr; Anime Chat</a>
-        <button id="logout" class="btn btn-sm" type="button">Log out</button>
-      </div>
-
       <!-- about you -->
       <section class="panel wide" aria-labelledby="about-title">
         <h2 id="about-title" class="section-title">Your profile</h2>
@@ -110,12 +105,13 @@
 
     </div>
   </main>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+
   <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/fx.js"></script>
   <script src="/js/profile.js"></script>
-  <script src="/js/bg.js"></script>
   <script src="/js/music.js"></script>
 </body>
 </html>

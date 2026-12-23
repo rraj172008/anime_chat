@@ -1,0 +1,93 @@
+{
+ "slug": "aot-1",
+ "universe": "aot",
+ "part": 1,
+ "title": "The Day the Wall Fell",
+ "blurb": "A quiet afternoon behind the Walls. Then the sky goes red.",
+ "art": [
+  {
+   "art": "walls-dusk",
+   "prompt": "a peaceful old European town inside a colossal stone wall at golden hour, laundry lines, church towers"
+  },
+  {
+   "art": "walls-breach",
+   "prompt": "a colossal city wall with a huge smoking hole, burning rooftops, falling stone and embers"
+  },
+  {
+   "art": "rooftops-night",
+   "prompt": "crowded river boats leaving a dark walled town at night, distant fires, lanterns on the water"
+  }
+ ],
+ "intro": "You are carrying bread through Shiganshina when the bells stop. For one breath the whole district is silent. Then steam pours over the top of the Wall, higher than any building has a right to be, and something enormous shifts behind it.",
+ "opening": {
+  "speaker": "Armin",
+  "line": "That wall is fifty metres tall. So why is there a shadow standing over it?"
+ },
+ "question1": "The outer gate explodes inward. Stone rains on the market street.",
+ "choices1": [
+  {
+   "label": "Pull Armin under a stone archway",
+   "trust": true,
+   "speaker": "Armin",
+   "line": "You moved before I even understood. Thank you. Now we have to find Eren and Mikasa!"
+  },
+  {
+   "label": "Shout for everyone to run to the river gate",
+   "trust": true,
+   "speaker": "Armin",
+   "line": "They're listening to you! Keep shouting, I'll point them the right way!"
+  },
+  {
+   "label": "Freeze and stare at the hole in the Wall",
+   "trust": false,
+   "speaker": "Armin",
+   "line": "Hey! Look at me, not at that. Your legs still work, so use them!"
+  }
+ ],
+ "middle": "The street to the river is chaos. You find Eren and Mikasa beside a collapsed house, both of them straining at a beam that will not move. The ground shakes in slow, heavy steps, each one closer than the last.",
+ "middleLine": {
+  "speaker": "Mikasa",
+  "line": "If you're here to help, lift. If you're not, get out of the way."
+ },
+ "talk": null,
+ "action": {
+  "type": "mash",
+  "label": "Lift the beam!",
+  "hit": "Your shoulder burns, the beam groans, and it rises just far enough. Hannes, a garrison soldier, throws himself in beside you and drags the family inside to safety.",
+  "miss": "The beam slips from your hands. Hannes, a garrison soldier, has to spend precious seconds prying it loose, and the footsteps are now at the end of the street."
+ },
+ "climax": "The last boats are filling. Behind the inner gate the soldiers are already turning the wheel to close it. There is one space left near the bow, and a lost child is standing on the dock with a broken toy in one hand.",
+ "climaxLine": {
+  "speaker": "Eren",
+  "line": "Remember this. Remember all of it. One day we're going to walk out through that gate, not run from it."
+ },
+ "question2": "The boatman says there is room for one more. What do you do?",
+ "choices2": [
+  {
+   "label": "Lift the child aboard, then jump for the ropes",
+   "good": true
+  },
+  {
+   "label": "Take the space and look away",
+   "good": false
+  },
+  {
+   "label": "Beg the boatman to wait and squeeze together",
+   "good": true
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Those Who Remember",
+   "text": "You hang from the ropes until Mikasa hauls you in by the collar. The child falls asleep against your arm. As the burning town shrinks behind you, four of you make the same promise without anyone saying it out loud."
+  },
+  "silver": {
+   "title": "A Crowded Boat",
+   "text": "You all make it, soaked and shaking. Nobody speaks. But when Armin starts to cry, Mikasa moves over to make room for you, and that is how it begins."
+  },
+  "bronze": {
+   "title": "The Empty Space",
+   "text": "You are safe. The dock grows small, and so does the figure on it, until a soldier scoops the child up and runs for the next boat. You tell yourself it worked out. You do not sleep for a week."
+  }
+ }
+}

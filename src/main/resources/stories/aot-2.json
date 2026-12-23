@@ -1,0 +1,98 @@
+{
+ "slug": "aot-2",
+ "universe": "aot",
+ "part": 2,
+ "title": "First Flight",
+ "blurb": "The Training Corps does not care who you were. It only cares if you can fly.",
+ "art": [
+  {
+   "art": "plains-signals",
+   "prompt": "a military training field on grassy plains at morning, wooden towers and ropes, distant mountains"
+  },
+  {
+   "art": "giant-forest",
+   "prompt": "sunbeams in a forest of impossibly tall trees, tiny figures swinging on cables between trunks"
+  },
+  {
+   "art": "night-camp",
+   "prompt": "a quiet campfire between tents under a starry sky, soldiers resting"
+  }
+ ],
+ "intro": "Two steel cables, one belt, and you hanging between them like washing. The instructor walks the line of recruits, and everyone who has laughed so far has stopped laughing. This is the balance test. Fail it, and you are sent to the fields.",
+ "opening": {
+  "speaker": "Instructor Shadis",
+  "line": "You look like a sack of turnips, recruit! What makes you think you belong in my corps?"
+ },
+ "question1": "The whole field is watching. How do you answer?",
+ "choices1": [
+  {
+   "label": "\"I am here because I was there when the Wall fell, sir.\"",
+   "trust": true,
+   "speaker": "Instructor Shadis",
+   "line": "Hm. Then you know what waits for you. Hold that position until I say otherwise."
+  },
+  {
+   "label": "\"I may be a turnip, sir, but I am YOUR turnip.\"",
+   "trust": true,
+   "speaker": "Instructor Shadis",
+   "line": "...Ten laps. And if anyone is smiling, twenty."
+  },
+  {
+   "label": "Say nothing and tip slowly upside down",
+   "trust": false,
+   "speaker": "Instructor Shadis",
+   "line": "Magnificent. We have found a bat. Cut them down and try again!"
+  }
+ ],
+ "middle": "Weeks later you are at the edge of the giant forest with real gear on your hips. The trees are taller than cathedrals. Mikasa checks your straps without being asked, pulls one tight, and nods upward.",
+ "middleLine": {
+  "speaker": "Mikasa",
+  "line": "Don't fight the pull. Decide where you want to be, then let it take you there."
+ },
+ "talk": {
+  "speaker": "Mikasa",
+  "opener": "Before we go up. You keep looking at your hands. What are you worried about?",
+  "brief": "A quiet moment before a training flight in the forest. The player is a nervous fellow recruit. You are calm and direct, and quietly protective of your squad.",
+  "fallback": "Worry later. Everyone up there is scared. The good ones just move anyway."
+ },
+ "action": {
+  "type": "timing",
+  "label": "Fire the hooks at the right moment!",
+  "hit": "The hooks bite deep. The ground disappears, your stomach follows a second later, and then you are flying, actually flying, with green light tearing past on both sides.",
+  "miss": "One hook glances off the bark. You swing wide, clip a branch and spin, and only just save it with a wild burst of gas. It is ugly. It still counts as flying."
+ },
+ "climax": "The course ends with wooden targets shaped like giants. There is one left, high and badly placed, and a recruit named Thomas has jammed his gear on the branch right below it. The clock is still running.",
+ "climaxLine": {
+  "speaker": "Eren",
+  "line": "You can get the target! We're almost top of the board. Go, go!"
+ },
+ "question2": "Seconds left on the clock.",
+ "choices2": [
+  {
+   "label": "Swing down and free Thomas",
+   "good": true
+  },
+  {
+   "label": "Take the target and the top score",
+   "good": false
+  },
+  {
+   "label": "Cut the target loose so it drops, and grab Thomas on the way",
+   "good": true
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Wings Earned",
+   "text": "You land with Thomas over your shoulder. Shadis studies the board, then you, then the board. He rubs out your time and writes one word beside your name: SOLDIER. Eren stares at it all through dinner."
+  },
+  "silver": {
+   "title": "Second Best",
+   "text": "You lose the course by nine seconds. That night Thomas silently gives you his bread, which in the Training Corps is worth more than a medal."
+  },
+  "bronze": {
+   "title": "Top of the Board",
+   "text": "Your name goes up first. Thomas waves away your apology with his wrist in a splint. At the campfire there is a space next to everyone except you."
+  }
+ }
+}

@@ -62,6 +62,11 @@ public class ImageService {
         } catch (IOException e) {
             throw bad("Could not read the uploaded file");
         }
+        return storeBytes(bytes, folder);
+    }
+
+    /** Same checks and clean-up for a picture that is already in memory (used for generated story art). */
+    public String storeBytes(byte[] bytes, String folder) {
 
         boolean png = isPng(bytes);
         if (!png && !isJpeg(bytes)) throw bad("Only JPEG and PNG images are allowed");

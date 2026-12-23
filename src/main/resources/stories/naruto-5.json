@@ -1,0 +1,93 @@
+{
+ "slug": "naruto-5",
+ "universe": "naruto",
+ "part": 5,
+ "title": "The Village in Ashes",
+ "blurb": "The sky pushes down. The village disappears. And then a frog lands in the crater.",
+ "art": [
+  {
+   "art": "leaf-village",
+   "prompt": "a ninja village with several dark figures floating far above in a strange sky"
+  },
+  {
+   "art": "crater-dawn",
+   "prompt": "an immense crater where a village once stood, broken timber, dust and orange light"
+  },
+  {
+   "art": "rain-valley",
+   "prompt": "a tall rusted city of pipes in endless rain, a paper flower floating down"
+  }
+ ],
+ "intro": "Six strangers with the same eyes walk into the village and ask a single question: where is Naruto? By noon you have carried so many people to the shelters that you have lost count. Then all the birds leave at once, and somebody floats up into the sky.",
+ "opening": {
+  "speaker": "Tsunade",
+  "line": "Everyone to the shelters, now! I'll hold as many as I can. Move, that's an order!"
+ },
+ "question1": "There is still a class of children in the academy building.",
+ "choices1": [
+  {
+   "label": "Run for the academy",
+   "trust": true,
+   "speaker": "Tsunade",
+   "line": "Go! My slugs will cover you. Don't you dare be late!"
+  },
+  {
+   "label": "Send your fastest friend and hold the gate for them",
+   "trust": true,
+   "speaker": "Tsunade",
+   "line": "Good. Somebody has to think while everyone else is running. Hold it as long as you can!"
+  },
+  {
+   "label": "Go into the shelter as ordered",
+   "trust": false,
+   "speaker": "Tsunade",
+   "line": "...Fine. Then count heads in there, and don't stop counting."
+  }
+ ],
+ "middle": "Two words fall out of the sky, and the village is gone. Not burning. Gone. You crawl out onto the lip of a crater so wide that the far side is hazy. In the middle, in a cloud of smoke, stand three enormous toads and one boy in a red coat.",
+ "middleLine": {
+  "speaker": "Naruto",
+  "line": "Sorry I'm late, everybody. I'll take it from here."
+ },
+ "talk": null,
+ "action": {
+  "type": "sequence",
+  "label": "Pass the message through the rubble!",
+  "hit": "Hand to hand, voice to voice, slug to slug, the news travels round the crater: Naruto is here. You hear people start to cheer from beneath the broken roofs.",
+  "miss": "The signal breaks twice and you have to run the last part yourself, shouting until your throat is raw. It still gets there. It is still the best news anybody has ever heard."
+ },
+ "climax": "It is a terrible fight. When it ends, Naruto is standing in front of a thin, exhausted man in a tower of paper: the one behind it all. His name is Nagato, and he once had the same teacher. Naruto's fists are shaking. You have followed him all the way here.",
+ "climaxLine": {
+  "speaker": "Nagato",
+  "line": "You want peace. I want peace. So tell me how you would do it, when hatred always answers hatred."
+ },
+ "question2": "Naruto looks back at you, as if he would like to know as well.",
+ "choices2": [
+  {
+   "label": "\"Break the chain. Someone has to go first.\"",
+   "good": true
+  },
+  {
+   "label": "Put down your own weapon on the floor",
+   "good": true
+  },
+  {
+   "label": "\"He destroyed our home. Finish it.\"",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The One Who Goes First",
+   "text": "Naruto lowers his hands. Something in the man's tired face, some boy who once believed in a book, wakes up again. Far away across the crater, lights begin to rise from the ground, and one by one the people you lost open their eyes."
+  },
+  "silver": {
+   "title": "A Village Carries Him Home",
+   "text": "He walks back through the trees alone, almost falling, until Kakashi catches him. And then the entire village is there, shouting the name that nobody used to say. You are shouting the loudest."
+  },
+  "bronze": {
+   "title": "An Answer for Later",
+   "text": "Naruto shakes his head at you, gently. \"No,\" he says. \"That is how we got here.\" He finds the better answer without you, and lets you walk home beside him anyway."
+  }
+ }
+}

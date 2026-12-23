@@ -1,0 +1,98 @@
+{
+ "slug": "onepiece-2",
+ "universe": "onepiece",
+ "part": 2,
+ "title": "The Navigator's Tears",
+ "blurb": "She stole your ship. She lied to your face. And she is the one in trouble.",
+ "art": [
+  {
+   "art": "ship-dawn",
+   "prompt": "a small caravel anchored near a green tangerine island in the morning"
+  },
+  {
+   "art": "port-town",
+   "prompt": "a quiet village road with orange groves above a blue sea"
+  },
+  {
+   "art": "burning-fort",
+   "prompt": "a tall strange tower by the sea collapsing at sunset, dust and gulls"
+  }
+ ],
+ "intro": "Nami took the ship and the treasure and sailed back to the fish man who rules these islands. In the village people turn away when you say her name. Everybody is pretending. Nobody is any good at it.",
+ "opening": {
+  "speaker": "Usopp",
+  "line": "She works for them. She has got the tattoo and everything! So why does it feel like I'm missing something?"
+ },
+ "question1": "Her sister tells you that Nami has been buying the village back, coin by coin, since she was ten.",
+ "choices1": [
+  {
+   "label": "Go and find Nami to listen",
+   "trust": true,
+   "speaker": "Nami",
+   "line": "Go away! You don't know anything about this island! ...Why are you still sitting there?"
+  },
+  {
+   "label": "Help carry tangerines and wait for her",
+   "trust": true,
+   "speaker": "Nami",
+   "line": "You picked the ripe ones. My mother would have liked you. That isn't a compliment. Go home."
+  },
+  {
+   "label": "Demand your treasure back",
+   "trust": false,
+   "speaker": "Nami",
+   "line": "Ha! There it is. Everyone wants something. At least you're honest about it."
+  }
+ ],
+ "middle": "Then the soldiers dig up her savings. Eight years, almost a hundred million, gone in an afternoon. The deal was never real. You find her in the road on her knees, and the man in the straw hat is walking toward her, slowly.",
+ "middleLine": {
+  "speaker": "Nami",
+  "line": "Luffy... help me."
+ },
+ "talk": {
+  "speaker": "Nami",
+  "opener": "You heard everything, I suppose. Well? Say something.",
+  "brief": "On a village road moments after your eight year deal was betrayed. The player is a crewmate who refused to leave. You are proud, exhausted and close to tears, trying to sound sharp, and slowly letting someone help.",
+  "fallback": "...You're all idiots. Every single one of you. Thank you."
+ },
+ "action": {
+  "type": "mash",
+  "label": "Walk with them. Kick the gate down!",
+  "hit": "Four pairs of boots and yours. The gate of Arlong Park comes off its hinges and slides the whole length of the yard. Somebody inside drops a drink.",
+  "miss": "The gate does not move. Luffy taps it with one fist and it sails over the pool. \"It was loose,\" he tells you kindly."
+ },
+ "climax": "The fight ends on the top floor, in a small room full of maps, with an ink-stained pen on the desk. Every one of them was drawn by a child who was not allowed to stop. Luffy looks at the pen, and then at the walls.",
+ "climaxLine": {
+  "speaker": "Luffy",
+  "line": "I don't know how to sail or cook, and I can't lie. I need my friends or I won't make it. This room, though? Nobody needs this room."
+ },
+ "question2": "The tower is shaking.",
+ "choices2": [
+  {
+   "label": "Help him tear the map room down",
+   "good": true
+  },
+  {
+   "label": "Clear everybody away from the tower",
+   "good": true
+  },
+  {
+   "label": "Save the maps, they are worth a fortune",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Tangerines and Wind",
+   "text": "The tower falls, and the noise that rises from the village is eight years long. Next morning Nami runs down the pier, leaps aboard, and shakes forty stolen wallets out of her shirt. She is back."
+  },
+  "silver": {
+   "title": "Set Sail",
+   "text": "She has a new tattoo by the time you leave: a tangerine and a pinwheel. She catches you looking. \"What? I do my own designs now,\" she says, and turns the ship into the wind."
+  },
+  "bronze": {
+   "title": "A Heavy Chest",
+   "text": "You drag the maps outside. Nami looks at them for a while, and then drops them one at a time into the sea. \"Beautiful work,\" she says. \"I never want to see it again.\""
+  }
+ }
+}

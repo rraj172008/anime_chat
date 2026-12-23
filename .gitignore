@@ -10,3 +10,7 @@ uploads/
 .vscode/
 *.log
 uploads/
+
+_backup_*/
+anime-chat-game/
+anime-chat-game.zip

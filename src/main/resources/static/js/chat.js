@@ -35,11 +35,14 @@
     ui.headSub = el('small');
     const headText = el('div', 'chat-head-text');
     headText.append(ui.headName, ui.headSub);
+    ui.renBtn = el('button', 'btn btn-sm rename-btn', 'Rename');
+    ui.renBtn.type = 'button';
+    ui.renBtn.addEventListener('click', () => { if (st.id) App.sidebar.rename(st.id); });
     ui.infoBtn = el('button', 'btn btn-sm', 'About');
     ui.infoBtn.type = 'button';
     ui.infoBtn.setAttribute('aria-expanded', 'false');
     ui.voiceBtn = el('button');
-    head.append(ui.headAvatar, headText, ui.voiceBtn, ui.infoBtn);
+    head.append(ui.headAvatar, headText, ui.voiceBtn, ui.renBtn, ui.infoBtn);
 
     // messages
     ui.scroll = el('div', 'msg-scroll');
@@ -270,9 +273,11 @@
     row.appendChild(bubble);
     ui.list.appendChild(row);
     ui.typing = row;
+    ui.wrap.classList.add('thinking');
   }
 
   function hideTyping() {
+    ui.wrap.classList.remove('thinking');
     if (ui.typing) { ui.typing.remove(); ui.typing = null; }
   }
 

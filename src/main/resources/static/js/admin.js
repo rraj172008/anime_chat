@@ -145,6 +145,7 @@
   // ---------- voice (optional) ----------
   let voiceCtx = null;
   let voiceSrc = null;
+  let voicesReady = Promise.resolve();
 
   function buildVoiceFields(wrap) {
     const g = el('div', 'field');
@@ -154,6 +155,16 @@
     sel.appendChild(new Option('No voice (text only)', ''));
     g.appendChild(sel);
     g.appendChild(el('div', 'hint', 'Built-in voices. Leave on "No voice" to keep this character text only.'));
+
+    const gc = el('div', 'field');
+    gc.appendChild(el('label', null, 'Custom voice ID (optional)'));
+    const custom = el('input', 'input');
+    custom.id = 'f-voiceCustom';
+    custom.type = 'text';
+    custom.maxLength = 120;
+    custom.placeholder = 'e.g. voice_abc123 (from Google AI Studio)';
+    gc.appendChild(custom);
+    gc.appendChild(el('div', 'hint', 'A designed or library voice. If filled in, it is used instead of the dropdown.'));
 
     const g2 = el('div', 'field');
     g2.appendChild(el('label', null, 'Voice style (optional)'));
@@ -171,16 +182,27 @@
     prev.addEventListener('click', previewVoice);
     row.appendChild(prev);
 
-    wrap.append(g, g2, row);
+    wrap.append(g, gc, g2, row);
 
-    api.get('/api/voice/voices').then((list) => {
+    voicesReady = api.get('/api/voice/voices').then((list) => {
       list.forEach((v) => sel.appendChild(new Option(v.name + ' - ' + v.tone, v.name)));
-      if (current && current.voiceName) sel.value = current.voiceName;
-    }).catch(() => { /* the form still works without voices */ });
+    }).catch(() => { /* the form still works without the list */ });
+  }
+
+  /** Shows a saved voice: a built-in name goes in the dropdown, anything else in the custom ID box. */
+  function showVoice(name) {
+    const sel = $('#f-voiceName');
+    const known = name && Array.from(sel.options).some((o) => o.value === name);
+    sel.value = known ? name : '';
+    $('#f-voiceCustom').value = name && !known ? name : '';
+  }
+
+  function chosenVoice() {
+    return $('#f-voiceCustom').value.trim() || $('#f-voiceName').value;
   }
 
   async function previewVoice() {
-    const voice = $('#f-voiceName').value;
+    const voice = chosenVoice();
     if (!voice) { toast('Choose a voice first', true); return; }
     const btn = $('#voice-preview');
     btn.disabled = true;
@@ -218,7 +240,7 @@
     $('#form-error').classList.add('hidden');
     FIELDS.forEach((f) => { setError(f.k, ''); $('#f-' + f.k).value = c ? c[f.k] : ''; });
     $('#f-active').checked = c ? c.active : true;
-    $('#f-voiceName').value = c && c.voiceName ? c.voiceName : '';
+    voicesReady.then(() => showVoice(c && c.voiceName ? c.voiceName : ''));
     $('#f-voiceStyle').value = c && c.voiceStyle ? c.voiceStyle : '';
     renderImage();
     show('edit');
@@ -245,7 +267,7 @@
   $('#char-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     $('#form-error').classList.add('hidden');
-    const body = { active: $('#f-active').checked, voiceName: $('#f-voiceName').value, voiceStyle: $('#f-voiceStyle').value.trim() };
+    const body = { active: $('#f-active').checked, voiceName: chosenVoice(), voiceStyle: $('#f-voiceStyle').value.trim() };
     let ok = true;
     FIELDS.forEach((f) => {
       const v = $('#f-' + f.k).value.trim();
@@ -346,4 +368,13 @@
       loadStats();
     })
     .catch(() => window.location.replace('/admin/login.html'));
+
+  // Link to the story pictures page, next to the tabs.
+  const lastTab = [...document.querySelectorAll('.adm-tab')].pop();
+  if (lastTab) {
+    const go = el('a', 'adm-tab', 'Story pictures');
+    go.href = '/admin/stories.html';
+    go.style.textDecoration = 'none';
+    lastTab.after(go);
+  }
 })();

@@ -1,0 +1,98 @@
+{
+ "slug": "naruto-2",
+ "universe": "naruto",
+ "part": 2,
+ "title": "The Bridge in the Mist",
+ "blurb": "An escort mission turns cold. Somewhere in the white, someone is humming.",
+ "art": [
+  {
+   "art": "mist-bridge",
+   "prompt": "an unfinished wooden bridge vanishing into thick white sea mist, pale sun"
+  },
+  {
+   "art": "deep-woods",
+   "prompt": "a misty forest clearing with herbs and soft morning light"
+  },
+  {
+   "art": "snow-harbor",
+   "prompt": "light snow falling on a silent bridge above a cold sea"
+  }
+ ],
+ "intro": "The bridge builder told you there would be bandits. He did not tell you about Zabuza, the Demon of the Mist. By morning the fog is so thick on the unfinished bridge that you can only see your own hands and the nervous end of Naruto's headband.",
+ "opening": {
+  "speaker": "Kakashi",
+  "line": "Stay close to the builder. In this fog your eyes will lie to you. Listen instead."
+ },
+ "question1": "Yesterday in the forest you met a gentle stranger who was gathering herbs. Now a masked fighter steps out of the mist, with the same soft footsteps.",
+ "choices1": [
+  {
+   "label": "\"I know you. You helped me pick herbs.\"",
+   "trust": true,
+   "speaker": "Haku",
+   "line": "...You remember. I had hoped it would not be you standing here."
+  },
+  {
+   "label": "Say nothing, but lower your weapon slightly",
+   "trust": true,
+   "speaker": "Haku",
+   "line": "You noticed. You are kind. That is going to make this much harder."
+  },
+  {
+   "label": "Throw a kunai immediately",
+   "trust": false,
+   "speaker": "Haku",
+   "line": "Quick. But you throw like someone who does not wish to hit. Please, leave the bridge."
+  }
+ ],
+ "middle": "Mirrors of ice rise in a dome with Sasuke and Naruto inside, and the masked fighter seems to stand in every one of them. You are outside the ring. The needles sound like rain on glass.",
+ "middleLine": {
+  "speaker": "Haku",
+  "line": "Do you have someone precious to you? A person becomes truly strong when they are protecting someone."
+ },
+ "talk": {
+  "speaker": "Haku",
+  "opener": "You have not attacked me. Why? Tell me honestly.",
+  "brief": "A tense pause outside a dome of ice mirrors on a misty bridge. The player recognised you as the gentle person who picked herbs. You are soft spoken, sad and loyal to Zabuza, who gave your life meaning.",
+  "fallback": "If we had met on some other morning, I think we would have been friends. Please do not forget the herbs."
+ },
+ "action": {
+  "type": "sequence",
+  "label": "Follow the reflections and find the real one!",
+  "hit": "Left mirror, right mirror, above. There! Your stone cracks the true reflection, and the dome shivers. It is just enough for Naruto to pull Sasuke clear.",
+  "miss": "You strike the wrong mirror and catch three needles in your sleeve. None of them has touched skin. You realise, slowly, that Haku never misses by accident."
+ },
+ "climax": "The mirrors break. The mist thins. Across the bridge Kakashi and Zabuza are about to settle it, and Haku turns toward the sound of that fight as if someone has called their name.",
+ "climaxLine": {
+  "speaker": "Naruto",
+  "line": "Stop! You don't have to be anybody's weapon! Tell him! Somebody tell him!"
+ },
+ "question2": "Haku is about to run into the last blow.",
+ "choices2": [
+  {
+   "label": "Catch Haku's hand and hold on",
+   "good": true
+  },
+  {
+   "label": "Shout across the bridge to Zabuza",
+   "good": true
+  },
+  {
+   "label": "Stay with the builder and do not interfere",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Snow in Spring",
+   "text": "You hold on. The blow stops a finger's width away, and in the quiet Zabuza finally looks at the child who followed him everywhere. This time the story changes. It begins to snow, and the two of them walk away into it side by side."
+  },
+  "silver": {
+   "title": "What a Weapon Feels",
+   "text": "You cannot stop it all, but your voice reaches him. The Demon of the Mist cries, once, where everybody can see. The bridge is finished in spring. Naruto insists on naming it."
+  },
+  "bronze": {
+   "title": "The Mission Report",
+   "text": "The client is safe. The mission is a success. You write those words in the report, and then you sit and look at them for a long time while snow melts on the paper."
+  }
+ }
+}

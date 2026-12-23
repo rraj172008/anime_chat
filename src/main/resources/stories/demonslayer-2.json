@@ -1,0 +1,98 @@
+{
+ "slug": "demonslayer-2",
+ "universe": "demonslayer",
+ "part": 2,
+ "title": "Final Selection",
+ "blurb": "Seven nights on a mountain of flowers. Most do not come back down.",
+ "art": [
+  {
+   "art": "wisteria-night",
+   "prompt": "a mountain path beneath endless glowing purple wisteria at night"
+  },
+  {
+   "art": "bamboo-moon",
+   "prompt": "a dark moonlit forest with mist and tall trunks"
+  },
+  {
+   "art": "wisteria-night",
+   "prompt": "dawn light through purple flowers on a mountain gate"
+  }
+ ],
+ "intro": "The wisteria blooms here all year, because demons cannot bear it. Below the flowers you are safe. Beyond the last tree is a forest full of hungry things, trapped there for exactly this night. Twenty of you are waiting. You have one sword and seven nights.",
+ "opening": {
+  "speaker": "Tanjiro",
+  "line": "Hello! You smell nervous. Me too! My teacher gave me this fox mask for luck. Shall we try to make it through together?"
+ },
+ "question1": "The gate opens.",
+ "choices1": [
+  {
+   "label": "Go together",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "Great! I'll take the nose, you take the eyes. Between the two of us we make one very good hunter!"
+  },
+  {
+   "label": "Split up, but agree on a signal",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "Three knocks on wood. Got it. If I hear it, I'll come running, no matter what I'm doing!"
+  },
+  {
+   "label": "Go alone. It is a test, after all",
+   "trust": false,
+   "speaker": "Tanjiro",
+   "line": "Oh. Okay! Then please eat something warm, and stay near running water. Good luck!"
+  }
+ ],
+ "middle": "On the second night the smell changes. Something huge comes through the trees, made mostly of hands. It asks what year it is, and it gets angry at the answer. Then it sees the fox mask, and it begins to laugh.",
+ "middleLine": {
+  "speaker": "Tanjiro",
+  "line": "It knows this mask. It has been waiting for my teacher's students. It has... eaten them. All of them."
+ },
+ "talk": {
+  "speaker": "Tanjiro",
+  "opener": "I'm shaking. It isn't fear. How do you stay calm when you're this angry?",
+  "brief": "Hiding behind a tree on a night mountain during the exam. The player is a fellow candidate. You are kind and honest and are holding back grief and fury for the students who died before you.",
+  "fallback": "You're right. Breathe first. My teacher says that anger is heavy, and water isn't."
+ },
+ "action": {
+  "type": "sequence",
+  "label": "Cut through the grasping hands!",
+  "hit": "Left, right, under, up. You open a lane one breath wide, and Tanjiro runs along the arm of the monster like a stream finding its way downhill. One clean blue stroke. It is over.",
+  "miss": "Two hands catch you and lift you off the ground. Tanjiro does not hesitate. He cuts you free first, and only then finds the thread, and the opening, and ends it."
+ },
+ "climax": "The demon begins to turn to ash. The last thing left of it is one single hand, reaching out for nobody, small as a child's. It has forgotten whose hand it used to hold. Tanjiro kneels down in the leaves.",
+ "climaxLine": {
+  "speaker": "Tanjiro",
+  "line": "It was a person once. Someone used to walk home with it in the evening."
+ },
+ "question2": "You have five nights left and little strength.",
+ "choices2": [
+  {
+   "label": "Kneel as well, and let him hold its hand",
+   "good": true
+  },
+  {
+   "label": "Keep watch so that he can take his time",
+   "good": true
+  },
+  {
+   "label": "Tell him it does not deserve pity",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The Seventh Morning",
+   "text": "You walk out beneath the wisteria on the seventh day, holding each other up. Behind you, just for a moment, there is a line of children in fox masks between the trees. They wave. Then they too go home."
+  },
+  "silver": {
+   "title": "Five Came Down",
+   "text": "Five of the twenty are left. One is asleep on his feet, one is weeping about how he is certain to die, and one is chasing a butterfly. You choose your steel, and then you sleep until Thursday."
+  },
+  "bronze": {
+   "title": "Heavy Things",
+   "text": "He does not argue. \"Maybe not,\" he says, holding the hand till it is gone. \"But I would like to be the sort of person who does it anyway.\" You carry that down the mountain with you. It weighs more than the sword."
+  }
+ }
+}

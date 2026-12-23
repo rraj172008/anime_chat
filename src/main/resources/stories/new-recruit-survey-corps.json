@@ -1,0 +1,457 @@
+{
+ "slug": "new-recruit-survey-corps",
+ "title": "A New Recruit in the Survey Corps",
+ "description": "You ride beyond the Wall for the first time as a fresh recruit. A strange green signal appears where no signal should be, and the choices you make decide who trusts you.",
+ "genre": "Adventure / Mystery",
+ "sortOrder": 1,
+ "episodes": [
+  {
+   "number": 1,
+   "title": "Beyond the Wall",
+   "start": "e1_open",
+   "scenes": [
+    {
+     "key": "e1_open",
+     "kind": "NARRATION",
+     "text": "Before sunrise the barracks are already awake. You pull on a cloak so new that the emblem on its back still creaks, and you try to look like someone who belongs in the Survey Corps.",
+     "next": "e1_gate",
+     "background": "gate_dawn"
+    },
+    {
+     "key": "e1_gate",
+     "kind": "NARRATION",
+     "text": "The great gate grinds open. Cold air rolls in from beyond the Wall, carrying the smell of wet grass and something older. Around you, veteran scouts check their gear without a word.",
+     "next": "e1_erwin",
+     "background": "gate_dawn"
+    },
+    {
+     "key": "e1_erwin",
+     "kind": "DIALOGUE",
+     "speaker": "Erwin",
+     "text": "Stay inside the formation. Watch the signal flares. And the moment something looks wrong, say so. A report that turns out to be nothing costs us a minute. A report never made can cost us everything.",
+     "next": "e1_levi",
+     "background": "gate_dawn"
+    },
+    {
+     "key": "e1_levi",
+     "kind": "DIALOGUE",
+     "speaker": "Levi",
+     "text": "Don't slow the line. Don't wander. And don't touch anything you can't name.",
+     "next": "e1_ride",
+     "background": "gate_dawn"
+    },
+    {
+     "key": "e1_ride",
+     "kind": "NARRATION",
+     "text": "Hours pass. Open grassland gives way to tall forest, and the hoofbeats settle into a rhythm that numbs your hands. Light falls in broken coins between the trunks.",
+     "next": "e1_hange",
+     "background": "forest_day"
+    },
+    {
+     "key": "e1_hange",
+     "kind": "DIALOGUE",
+     "speaker": "Hange",
+     "text": "Oh good, a fresh face! If you see odd tracks, strange droppings, anything unusual, tell me first. Tell me second if it's alarming. Tell me third if it's boring. Actually, tell me regardless.",
+     "next": "e1_incident",
+     "background": "forest_day"
+    },
+    {
+     "key": "e1_incident",
+     "kind": "NARRATION",
+     "text": "Then you see it. On a low branch between two trunks hangs a strip of green cloth, knotted around a white feather. It sways gently even though there is no wind. Scout signals come in red, black and yellow. Never green. And nobody else in the line seems to have noticed.",
+     "next": "e1_choice",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_choice",
+     "kind": "CHOICE",
+     "text": "The formation keeps moving. The branch is already slipping behind you. What do you do?",
+     "choices": [
+      {
+       "label": "Ride forward and tell Captain Levi.",
+       "next": "e1_a_levi",
+       "flag": "told_levi",
+       "bond": {
+        "with": "Levi",
+        "delta": 1
+       }
+      },
+      {
+       "label": "Slip away from the line and look closer on your own.",
+       "next": "e1_b_alone",
+       "flag": "went_alone"
+      },
+      {
+       "label": "Quietly ask Squad Leader Hange what it could mean.",
+       "next": "e1_c_hange",
+       "flag": "told_hange",
+       "bond": {
+        "with": "Hange",
+        "delta": 1
+       }
+      }
+     ],
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_a_levi",
+     "kind": "DIALOGUE",
+     "speaker": "Levi",
+     "text": "Green. You're sure.",
+     "next": "e1_a_levi2",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_a_levi2",
+     "kind": "NARRATION",
+     "text": "You nod. He raises two fingers, and the riders behind you slow without a single word. He doesn't thank you. He turns his horse and studies the branch for a long moment.",
+     "next": "e1_a_talk",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_a_talk",
+     "kind": "AI_TALK",
+     "speaker": "Levi",
+     "text": "Describe it again. Where exactly was it, and who was riding nearest to it?",
+     "ai": "The recruit has just reported a strange green cloth strip tied with a white feather on a branch, which is not a Survey Corps signal colour. You, Levi, are questioning the recruit tersely and precisely about what they saw. You notice details and quietly respect careful observation, but you never gush. You do not know who left the marker. Keep every reply blunt and dry, under 50 words.",
+     "maxTurns": 3,
+     "fallback": "Levi's eyes narrow. 'That will do. You noticed it. That's more than most would have.'",
+     "next": "e1_a_end",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_a_end",
+     "kind": "NARRATION",
+     "text": "'Back in formation,' he says at last. 'Next time you see something like that, you report it exactly the way you just did.' From Levi, it is the nearest thing to praise you have heard.",
+     "next": "e1_regroup",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_b_alone",
+     "kind": "NARRATION",
+     "text": "You let your horse drift back, then angle quietly between the trees. The sound of the formation fades faster than you expected, and the forest closes behind you like a door.",
+     "next": "e1_b_find",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_b_find",
+     "kind": "NARRATION",
+     "text": "Behind a fallen log, tucked beneath wet leaves, you find a small oilcloth bundle: a hand-drawn map with the Wall's patrol routes marked in ink, and a ring of keys that no one in the corps would carry.",
+     "next": "e1_b_choice",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_b_choice",
+     "kind": "CHOICE",
+     "text": "Hoofbeats are coming back through the trees. Someone has noticed you are gone. What do you do with the bundle?",
+     "choices": [
+      {
+       "label": "Hide it inside your coat and say nothing.",
+       "next": "e1_b_hide",
+       "flag": "kept_secret",
+       "bond": {
+        "with": "Levi",
+        "delta": -1
+       }
+      },
+      {
+       "label": "Hold it up and admit you left the line.",
+       "next": "e1_b_own",
+       "flag": "told_truth",
+       "bond": {
+        "with": "Levi",
+        "delta": 1
+       }
+      }
+     ],
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_b_hide",
+     "kind": "NARRATION",
+     "text": "You press the bundle flat against your ribs just as Levi's horse breaks through the brush. He looks at you, at the log, at the churned leaves. 'Fell behind,' you say. He is silent for a full breath. 'Then keep up.' You feel his stare on your back long after.",
+     "next": "e1_regroup",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_b_own",
+     "kind": "DIALOGUE",
+     "speaker": "Levi",
+     "text": "You left the line. That earns a punishment. But you came back with something, and you didn't lie about it. Both go in my report.",
+     "next": "e1_regroup",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_c_hange",
+     "kind": "DIALOGUE",
+     "speaker": "Hange",
+     "text": "Green cloth and a feather? Oh, that is interesting. Not our colours, not any trader's marking I know. Someone wanted it found... or wanted us to believe it was left by accident.",
+     "next": "e1_c_talk",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_c_talk",
+     "kind": "AI_TALK",
+     "speaker": "Hange",
+     "text": "Okay, think with me. Who would tie a signal where only a rider on the left flank could see it?",
+     "ai": "Hange is thinking aloud with the recruit about who might have left a green signal marker on a branch. Hange is excitable, curious and theory-driven, makes bold guesses, but openly admits uncertainty and never claims to know who the culprit is. Reply in under 60 words, share one idea at a time, and ask for the recruit's opinion.",
+     "maxTurns": 3,
+     "fallback": "Hange scribbles furiously in a notebook. 'Fascinating. We'll test that theory later.'",
+     "next": "e1_c_end",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_c_end",
+     "kind": "NARRATION",
+     "text": "Hange tucks the strip of cloth into a specimen pouch. 'Our secret for now,' they whisper, grinning. 'But when we make camp, I'm telling Erwin. He loves a good puzzle almost as much as I do.'",
+     "next": "e1_regroup",
+     "background": "forest_deep"
+    },
+    {
+     "key": "e1_regroup",
+     "kind": "NARRATION",
+     "text": "By dusk the formation reaches a clearing chosen for the night. Fires are lit in shallow pits, horses are tended, and the first watch takes position. The green strip of cloth stays in your thoughts, no matter how tired you are.",
+     "next": "e1_end",
+     "background": "camp_night"
+    },
+    {
+     "key": "e1_end",
+     "kind": "END_EPISODE"
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "The Quiet Camp",
+   "start": "e2_open",
+   "scenes": [
+    {
+     "key": "e2_open",
+     "kind": "NARRATION",
+     "text": "Night settles over the camp. The fires burn low and orange, and every shadow between the trees seems to lean slightly toward you. Sleep will not come.",
+     "next": "e2_split",
+     "background": "camp_night"
+    },
+    {
+     "key": "e2_split",
+     "kind": "BRANCH",
+     "condition": "went_alone",
+     "next": "e2_alone",
+     "else": "e2_tent"
+    },
+    {
+     "key": "e2_alone",
+     "kind": "BRANCH",
+     "condition": "kept_secret",
+     "next": "e2_alone_secret",
+     "else": "e2_alone_open"
+    },
+    {
+     "key": "e2_alone_secret",
+     "kind": "NARRATION",
+     "text": "The map still lies against your ribs. Every time Levi crosses the firelight, it feels as if it is burning a hole through your coat.",
+     "next": "e2_tent",
+     "background": "camp_night"
+    },
+    {
+     "key": "e2_alone_open",
+     "kind": "NARRATION",
+     "text": "The map lies spread across Erwin's table, weighted down by a tin mug, and you realise with a small shock that you have become part of this conversation.",
+     "next": "e2_tent",
+     "background": "camp_night"
+    },
+    {
+     "key": "e2_tent",
+     "kind": "NARRATION",
+     "text": "A message arrives: the Commander wants you. Inside his tent there is a single lantern, a table of maps, Levi cleaning a blade in the corner, and Hange perched on a supply crate, still holding that green strip of cloth.",
+     "next": "e2_erwin_plan",
+     "background": "tent"
+    },
+    {
+     "key": "e2_erwin_plan",
+     "kind": "DIALOGUE",
+     "speaker": "Erwin",
+     "text": "Whoever left that signal knows our route, and may be watching us right now. We cannot ignore it, and we cannot chase it blindly. I want a plan by dawn. You found it, so I will hear your view first.",
+     "next": "e2_choice",
+     "background": "tent"
+    },
+    {
+     "key": "e2_choice",
+     "kind": "CHOICE",
+     "text": "Erwin waits. Levi's blade goes still. Hange stops fidgeting. What do you propose?",
+     "choices": [
+      {
+       "label": "Scout ahead at first light with a small team.",
+       "next": "e2_bravo",
+       "flag": "brave",
+       "bond": {
+        "with": "Erwin",
+        "delta": 1
+       }
+      },
+      {
+       "label": "Hold the camp, double the watch, and move in full daylight.",
+       "next": "e2_careful",
+       "flag": "careful",
+       "bond": {
+        "with": "Levi",
+        "delta": 1
+       }
+      },
+      {
+       "label": "Examine the marker and everything we found before moving anyone.",
+       "next": "e2_curious",
+       "flag": "curious",
+       "bond": {
+        "with": "Hange",
+        "delta": 1
+       }
+      }
+     ],
+     "background": "tent"
+    },
+    {
+     "key": "e2_bravo",
+     "kind": "DIALOGUE",
+     "speaker": "Erwin",
+     "text": "Bold. Risky. I will allow it, with Levi's team close behind you.",
+     "next": "e2_ask",
+     "background": "tent"
+    },
+    {
+     "key": "e2_careful",
+     "kind": "DIALOGUE",
+     "speaker": "Levi",
+     "text": "Tch. Finally, someone who doesn't want to die before breakfast.",
+     "next": "e2_ask",
+     "background": "tent"
+    },
+    {
+     "key": "e2_curious",
+     "kind": "DIALOGUE",
+     "speaker": "Hange",
+     "text": "Yes! Yes, yes, yes. Give me a lamp and a table and nobody speak to me for an hour!",
+     "next": "e2_ask",
+     "background": "tent"
+    },
+    {
+     "key": "e2_ask",
+     "kind": "AI_TALK",
+     "speaker": "Erwin",
+     "text": "One last thing before you rest. Why did you choose that?",
+     "ai": "Erwin has just heard the recruit's proposal for dealing with a mysterious green signal marker found near the expedition route. He calmly tests the recruit's reasoning. He values clear, honest reasons over bravado and never mocks a sincere answer. Keep replies under 50 words, measured and thoughtful, ask at most one follow-up question.",
+     "maxTurns": 2,
+     "fallback": "Erwin nods slowly. 'A reason is worth more than certainty. Remember that.'",
+     "next": "e2_dawn",
+     "background": "tent"
+    },
+    {
+     "key": "e2_dawn",
+     "kind": "NARRATION",
+     "text": "Dawn arrives grey and cold. Whatever the night has been hiding, the next hours will answer it.",
+     "next": "e2_r1",
+     "background": "dawn_grey"
+    },
+    {
+     "key": "e2_r1",
+     "kind": "BRANCH",
+     "condition": "told_levi",
+     "next": "e2_r2",
+     "else": "e2_r3"
+    },
+    {
+     "key": "e2_r2",
+     "kind": "BRANCH",
+     "condition": "careful",
+     "next": "end_trusted",
+     "else": "end_default"
+    },
+    {
+     "key": "e2_r3",
+     "kind": "BRANCH",
+     "condition": "went_alone",
+     "next": "e2_r5",
+     "else": "e2_r4"
+    },
+    {
+     "key": "e2_r5",
+     "kind": "BRANCH",
+     "condition": "brave",
+     "next": "end_pathfinder",
+     "else": "end_default"
+    },
+    {
+     "key": "e2_r4",
+     "kind": "BRANCH",
+     "condition": "curious",
+     "next": "end_scholar",
+     "else": "end_default"
+    },
+    {
+     "key": "end_trusted",
+     "kind": "END_STORY",
+     "text": "You reported what you saw, the same way every time, and you chose patience over glory. By midmorning the marker leads the corps to a hidden supply cache, and no one is hurt. Levi never says it aloud, but when the squads form up, he leaves a space for you at his side.",
+     "endingKey": "trusted",
+     "endingTitle": "The Quiet Standard",
+     "background": "dawn_grey",
+     "stars": 3
+    },
+    {
+     "key": "end_pathfinder",
+     "kind": "END_STORY",
+     "text": "You rode ahead of the line, and the forest answered. What you find costs you a sleepless day and a sharp lecture from Levi, but the corps reaches the cache before anyone else. Erwin enters your name in his notebook, next to a single question mark. Bold recruits are valuable. Reckless ones are rarely old.",
+     "endingKey": "pathfinder",
+     "endingTitle": "Ahead of the Line",
+     "background": "dawn_grey",
+     "stars": 3
+    },
+    {
+     "key": "end_scholar",
+     "kind": "END_STORY",
+     "text": "Hange spends the entire morning building a theory from a strip of cloth, a feather and your stubborn curiosity. The theory is wrong in three places and right in the one that matters. By noon, the corps has avoided a trap and gained a new nickname for you: the Question.",
+     "endingKey": "scholar",
+     "endingTitle": "A Question Worth Asking",
+     "background": "dawn_grey",
+     "stars": 3
+    },
+    {
+     "key": "end_default",
+     "kind": "END_STORY",
+     "text": "The marker proves to be only one thread of a larger pattern, and the corps will be pulling at it for weeks. You are still the newest recruit and you still have everything to learn, but you rode out with the scouts, you made your choices, and you are still standing. That is how every story here begins.",
+     "endingKey": "default",
+     "endingTitle": "Another Dawn",
+     "background": "dawn_grey",
+     "stars": 1
+    }
+   ]
+  }
+ ],
+ "universe": "aot",
+ "part": 6,
+ "images": {
+  "gate_dawn": {
+   "art": "walls-dusk",
+   "prompt": "soldiers on horseback before a colossal wall gate at dawn"
+  },
+  "forest_day": {
+   "art": "plains-signals",
+   "prompt": "riders crossing plains toward a forest of giant trees"
+  },
+  "forest_deep": {
+   "art": "giant-forest",
+   "prompt": "deep forest of colossal trees with green light"
+  },
+  "camp_night": {
+   "art": "night-camp",
+   "prompt": "a quiet campfire between tents under stars"
+  },
+  "tent": {
+   "art": "night-camp",
+   "prompt": "a military tent lit by a lantern at night, maps on a table"
+  },
+  "dawn_grey": {
+   "art": "crater-dawn",
+   "prompt": "grey misty dawn over a field camp"
+  }
+ }
+}

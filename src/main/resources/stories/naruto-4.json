@@ -1,0 +1,98 @@
+{
+ "slug": "naruto-4",
+ "universe": "naruto",
+ "part": 4,
+ "title": "The Valley at the End",
+ "blurb": "A friend is leaving. Five went after him. You are the one still running.",
+ "art": [
+  {
+   "art": "deep-woods",
+   "prompt": "ninja leaping through a dark green forest canopy at speed, motion and light shafts"
+  },
+  {
+   "art": "twin-falls",
+   "prompt": "two giant waterfalls falling into a stormy valley lake between high cliffs, mist"
+  },
+  {
+   "art": "rain-valley",
+   "prompt": "heavy rain on a silent valley river at dusk"
+  }
+ ],
+ "intro": "Sasuke left the village in the night. By sunrise Shikamaru has a team, you are on it, and one by one your friends have stayed behind to hold off enemies so that the rest could keep going. Now there is only you and an orange jacket far ahead through the trees.",
+ "opening": {
+  "speaker": "Shikamaru",
+  "line": "What a drag. Listen, whatever happens up there, bring both of them back. I hate funerals, and I hate paperwork more."
+ },
+ "question1": "You catch up with Naruto at the edge of the trees. He is exhausted.",
+ "choices1": [
+  {
+   "label": "\"We made a promise. I am with you.\"",
+   "trust": true,
+   "speaker": "Naruto",
+   "line": "...Yeah. We did. Thanks. Try to keep up, okay?"
+  },
+  {
+   "label": "Hand him your water and your last food pill",
+   "trust": true,
+   "speaker": "Naruto",
+   "line": "You kept this for me? That's it, you're officially my second favourite person after the ramen guy."
+  },
+  {
+   "label": "\"Maybe he does not want to come back.\"",
+   "trust": false,
+   "speaker": "Naruto",
+   "line": "Then I'll ask him again! And again! That's what friends DO!"
+  }
+ ],
+ "middle": "The valley opens and the noise swallows everything. On the far cliff stands Sasuke, not turning round. When he does, there is something black crawling across his face like spilled ink, and he looks almost relieved.",
+ "middleLine": {
+  "speaker": "Sasuke",
+  "line": "You should have stayed home. I cut those ties. That includes you."
+ },
+ "talk": {
+  "speaker": "Sasuke",
+  "opener": "You came as well. Say what you came to say. Then get out of my way.",
+  "brief": "On a cliff above twin waterfalls. The player is a comrade from the village trying to reach you. You are cold, proud and hurting, and leaving to gain power for revenge. You will not agree to come back, but words can still land.",
+  "fallback": "...You talk too much. You always did. I will remember that you came."
+ },
+ "action": {
+  "type": "timing",
+  "label": "Block the strike!",
+  "hit": "You slide in and turn the blow with both arms. The shock throws you back ten metres, but Naruto is still on his feet, and Sasuke's eyes flick toward you, surprised.",
+  "miss": "You are half a heartbeat late and end up in the river. By the time you surface, the whole valley is humming with the sound of a thousand birds."
+ },
+ "climax": "Lightning gathers in one hand. Wind spins blue in the other. They are both about to jump. Neither is aiming to miss, and between them there is only air, spray and you.",
+ "climaxLine": {
+  "speaker": "Naruto",
+  "line": "I'm going to bring you home, even if I have to break every bone in your body!"
+ },
+ "question2": "You have a single moment before they collide.",
+ "choices2": [
+  {
+   "label": "Shout the memory of the bell test at both of them",
+   "good": true
+  },
+  {
+   "label": "Dive to catch whoever falls",
+   "good": true
+  },
+  {
+   "label": "Shield your eyes and wait for it to end",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The Hand That Did Not Close",
+   "text": "At the last instant one claw turns aside. Sasuke stands over Naruto in the rain, and the headband falls. He looks at you, once. \"Take care of the idiot,\" he says. He still leaves. But he leaves a door open behind him."
+  },
+  "silver": {
+   "title": "Rain on the River",
+   "text": "You pull Naruto from the water and carry him until Kakashi finds you. In your sleep, and in his, you are both still running. A promise like that does not end in one valley."
+  },
+  "bronze": {
+   "title": "Two Footprints",
+   "text": "When the light fades there is one boy unconscious and one set of footprints. Kakashi arrives a minute too late, and says so in a voice you have never heard him use."
+  }
+ }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Story pictures</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#f3f3f5">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="light">
+  <div class="haze" aria-hidden="true"><i></i></div>
+  <header class="bar">
+    <a class="emblem" href="/hub.html" data-emblem><span>Anime Chat</span></a>
+    <nav aria-label="Main"><a href="/admin/index.html">Admin home</a><a href="/story-mode.html">Story mode</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="head-row"><div><h1>Story pictures</h1><p>Every scene has built-in artwork. Upload your own to replace it, or let the site paint one.</p></div></div>
+    <p id="auto" class="note" hidden></p>
+    <div id="filters" class="filters"></div>
+    <div id="shots" class="shots"></div>
+    <input id="file" type="file" accept="image/png,image/jpeg" hidden>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/admin-stories.js"></script>
+</body>
+</html>

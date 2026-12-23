@@ -1,0 +1,93 @@
+{
+ "slug": "demonslayer-5",
+ "universe": "demonslayer",
+ "part": 5,
+ "title": "Lights of the Entertainment District",
+ "blurb": "Three missing wives, one very flashy man, and the prettiest street in the country.",
+ "art": [
+  {
+   "art": "lantern-town",
+   "prompt": "a glittering old Japanese pleasure district at night, hundreds of red lanterns"
+  },
+  {
+   "art": "moon-rooftop",
+   "prompt": "rooftops beneath a huge red moon with a long ribbon in the wind"
+  },
+  {
+   "art": "burning-fort",
+   "prompt": "a burning old town at the end of the night, embers rising"
+  }
+ ],
+ "intro": "Tengen Uzui, the Sound Hashira, is the most decorated man you have ever met, and he wants you to know it. His three wives went into this district as spies, and their letters have stopped. His plan involves you, a great deal of white face powder, and a kimono.",
+ "opening": {
+  "speaker": "Tengen",
+  "line": "From this moment on, I'm a god and you're garbage! Now stand up straight. You're flashy garbage. There's a difference!"
+ },
+ "question1": "You have been placed in a house where the stars of the district keep \"running away\".",
+ "choices1": [
+  {
+   "label": "Befriend the youngest servants",
+   "trust": true,
+   "speaker": "Tengen",
+   "line": "The little ones told you about the obi in the walls? Hah! Nobody ever thinks of asking them. Extremely flashy work!"
+  },
+  {
+   "label": "Search the attic at night",
+   "trust": true,
+   "speaker": "Tengen",
+   "line": "You crawled about in the dust for three hours? Not flashy in the least. Very, very useful."
+  },
+  {
+   "label": "Challenge the famous courtesan directly",
+   "trust": false,
+   "speaker": "Tengen",
+   "line": "You did WHAT? ...I admit it has style. Try to survive having style."
+  }
+ ],
+ "middle": "She is beautiful, and her sash is moving by itself. It flows along the street like a river, cutting through houses as if they were steam. Tanjiro is between it and the crowd. Then she falls, and weeps like a small girl, and from her back climbs someone far, far worse.",
+ "middleLine": {
+  "speaker": "Tanjiro",
+  "line": "There are two of them! Brother and sister. If only one falls, it means nothing. We have to do it at the same moment!"
+ },
+ "talk": null,
+ "action": {
+  "type": "sequence",
+  "label": "Read the rhythm of the battle!",
+  "hit": "Tengen hears fights as music, and he is shouting out the score. Left, left, up, right. You are one note in it. For a few seconds the entire street is playing the same song, and you are winning.",
+  "miss": "You lose the beat, and a sickle comes in from your blind side. Inosuke is there. How is he there? \"THE KING OF THE MOUNTAIN HEARS EVERYTHING!\" he roars, and the song goes on."
+ },
+ "climax": "It is nearly dawn. One hand, half a breath, one last chance. Zenitsu, fast asleep and faster than thunder, is over the rooftops after the sister. Tanjiro is on the brother. Both blades are stuck halfway. They need only a little more.",
+ "climaxLine": {
+  "speaker": "Tengen",
+  "line": "Don't you dare stop now! Get in there, all of you, and make it FLASHY!"
+ },
+ "question2": "You have the strength for exactly one more thing.",
+ "choices2": [
+  {
+   "label": "Throw your weight behind Tanjiro's blade",
+   "good": true
+  },
+  {
+   "label": "Give Zenitsu the opening he needs",
+   "good": true
+  },
+  {
+   "label": "Save your strength in case they fail",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "A Hundred Years",
+   "text": "Two blades close at the same instant, and for the first time in over a hundred years an Upper Rank falls. In the ashes, a brother and sister are shouting at each other, and Tanjiro lays a hand across the boy's mouth and says: you do not really mean that. They walk off together in the end, she on his back."
+  },
+  "silver": {
+   "title": "Still Flashy",
+   "text": "Tengen has one arm, one eye, three wives crying on him, and no regrets. \"I am retiring,\" he announces to the ruined street. \"Look upon my perfect timing.\" Nezuko pats him on the head."
+  },
+  "bronze": {
+   "title": "Just Enough",
+   "text": "They manage it without you, just. Nobody blames you. Tengen lays a heavy hand on your head. \"You were saving yourself for later,\" he says. \"Kid. That WAS later.\""
+  }
+ }
+}

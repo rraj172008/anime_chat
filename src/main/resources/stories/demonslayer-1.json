@@ -1,0 +1,93 @@
+{
+ "slug": "demonslayer-1",
+ "universe": "demonslayer",
+ "part": 1,
+ "title": "Snow on the Mountain",
+ "blurb": "He came home to silence. His sister is still breathing, but something has changed.",
+ "art": [
+  {
+   "art": "snow-cabin",
+   "prompt": "a lonely mountain cabin in heavy snow at blue dawn, pine forest"
+  },
+  {
+   "art": "snow-harbor",
+   "prompt": "a steep snowy slope with footprints among dark pines"
+  },
+  {
+   "art": "snow-cabin",
+   "prompt": "sunrise breaking over snowy mountains, two small travellers on a path"
+  }
+ ],
+ "intro": "You are the charcoal seller's neighbour, and you have climbed up to return a borrowed basket. The door is open. The snow in front of it is the wrong colour. Tanjiro comes out with his sister Nezuko on his back, and he does not see you, or anything.",
+ "opening": {
+  "speaker": "Tanjiro",
+  "line": "She's still warm. If I can get down to a doctor in time... I won't let her die. I won't!"
+ },
+ "question1": "The path is steep and buried in snow.",
+ "choices1": [
+  {
+   "label": "Go ahead and clear the path",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "You're here? Thank you! Please, watch out for the edge, it's loose there. Even now I can smell that you're kind."
+  },
+  {
+   "label": "Help carry Nezuko",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "Careful with her shoulder. Thank you. Thank you. I won't forget this as long as I live."
+  },
+  {
+   "label": "Run to fetch help from the village",
+   "trust": false,
+   "speaker": "Tanjiro",
+   "line": "The village is two hours away! ...No, you mean well. Go. I'll keep moving."
+  }
+ ],
+ "middle": "Halfway down, Nezuko's eyes open, and they are not hers. She grows, she snarls, and Tanjiro lies beneath her in the snow with an axe handle between her teeth. Tears drop from her eyes onto his face. She is fighting it.",
+ "middleLine": {
+  "speaker": "Tanjiro",
+  "line": "Nezuko! Hold on! I know you're in there! Don't give in, don't become a demon!"
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Pull him clear of the falling blade!",
+  "hit": "You throw yourself at Tanjiro's collar, and a sword cuts the place where he was lying. A man in a two-coloured coat is standing in the snow. He came out of nowhere, and he looks at you with eyes like a frozen lake.",
+  "miss": "You are too slow, but Tanjiro is not. He rolls with his sister held tight in his arms, and the blade takes only the tip of her braid. A man in a two-coloured coat looks down at all three of you."
+ },
+ "climax": "The swordsman's name is Giyu. It is his duty, he says, to end any demon that he finds. Tanjiro kneels in the snow and begs. The man's voice cracks like ice: do not ever let others decide whether you live or die.",
+ "climaxLine": {
+  "speaker": "Giyu",
+  "line": "If you want to protect her, then do not beg me. Show me."
+ },
+ "question2": "Nezuko has broken free. She stands between the sword and her brother with her arms spread wide.",
+ "choices2": [
+  {
+   "label": "Stand next to her",
+   "good": true
+  },
+  {
+   "label": "Tell Giyu what you can see: she is protecting him",
+   "good": true
+  },
+  {
+   "label": "Back away to the trees",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The One Who Did Not Bite",
+   "text": "Giyu lowers the sword. In all his years he has never seen a hungry demon stand guard over a human. \"Go to the foot of Mount Sagiri,\" he says. \"Say that I sent you.\" He looks at you. \"And you. Keep standing where you stood today.\""
+  },
+  "silver": {
+   "title": "Bamboo",
+   "text": "He knocks them both out gently and ties a piece of bamboo in the girl's mouth. When Tanjiro wakes, he takes his sister's hand, and bows so low to you that his forehead touches the snow."
+  },
+  "bronze": {
+   "title": "Tracks",
+   "text": "From the trees you watch the sword go down unused. In the morning there are two lines of footprints leading away from the house. You follow them with your eyes until the snow has filled them in."
+  }
+ }
+}

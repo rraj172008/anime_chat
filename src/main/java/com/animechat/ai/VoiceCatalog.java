@@ -2,6 +2,7 @@ package com.animechat.ai;
 
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /** The built-in Gemini speech voices an admin can give to a character. */
@@ -23,7 +24,13 @@ public final class VoiceCatalog {
 
     private static final Set<String> NAMES = VOICES.stream().map(Voice::name).collect(Collectors.toUnmodifiableSet());
 
+    /** A designed or library voice ID pasted from Google AI Studio, e.g. voice_abc123. Letters, digits and _ - . : only. */
+    private static final Pattern CUSTOM_ID = Pattern.compile("^[A-Za-z0-9][A-Za-z0-9_.:-]{2,119}$");
+
     private VoiceCatalog() {}
 
-    public static boolean isValid(String name) { return name != null && NAMES.contains(name); }
+    /** True for one of the built-in voice names or for a well-formed custom voice ID. */
+    public static boolean isValid(String name) {
+        return name != null && (NAMES.contains(name) || CUSTOM_ID.matcher(name).matches());
+    }
 }

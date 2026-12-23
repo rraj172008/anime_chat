@@ -44,7 +44,7 @@ public class AnimeCharacter {
     @Column(nullable = false)
     private boolean active = true;
 
-    @Column(name = "voice_name", length = 40)
+    @Column(name = "voice_name", length = 120)
     private String voiceName;
 
     @Column(name = "voice_style", length = 200)

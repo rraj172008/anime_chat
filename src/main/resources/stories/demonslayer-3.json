@@ -1,0 +1,93 @@
+{
+ "slug": "demonslayer-3",
+ "universe": "demonslayer",
+ "part": 3,
+ "title": "The House That Turns",
+ "blurb": "Every time the drum sounds, the room becomes a different room.",
+ "art": [
+  {
+   "art": "bamboo-moon",
+   "prompt": "a lonely old wooden mansion among dark trees at dusk"
+  },
+  {
+   "art": "endless-halls",
+   "prompt": "a surreal wooden mansion interior with tilted rooms and sliding doors repeating forever, lantern light"
+  },
+  {
+   "art": "lantern-town",
+   "prompt": "warm lantern light on a quiet garden, evening"
+  }
+ ],
+ "intro": "Two children are crouched outside the house. Their brother was taken inside. From somewhere behind the walls comes the sound of a drum, and with every beat the shape of the windows changes. Next to you a boy with yellow hair is holding on to your sleeve with both hands.",
+ "opening": {
+  "speaker": "Zenitsu",
+  "line": "We're going to die in there! I can hear it! I can hear EXACTLY how we're going to die, and it's so loud!"
+ },
+ "question1": "Tanjiro is already walking in through the front door.",
+ "choices1": [
+  {
+   "label": "\"Your ears could save us. Tell me what you hear.\"",
+   "trust": true,
+   "speaker": "Zenitsu",
+   "line": "You... you think I'm useful? One drum on the left. Something chewing on the right. PLEASE let's go left!"
+  },
+  {
+   "label": "Take his hand and walk in together",
+   "trust": true,
+   "speaker": "Zenitsu",
+   "line": "Don't let go! If you let go, I'll haunt you! I'm serious, I'll be SO annoying as a ghost!"
+  },
+  {
+   "label": "Leave him outside with the children",
+   "trust": false,
+   "speaker": "Zenitsu",
+   "line": "Really? Oh, thank you! Wait. Out here? Alone? In the DARK?!"
+  }
+ ],
+ "middle": "Bom. The floor is the wall. Bom. The wall is the ceiling. A door bursts open and out runs a boy with the head of a wild boar and two jagged swords, howling with laughter, and he goes straight over the top of you.",
+ "middleLine": {
+  "speaker": "Inosuke",
+  "line": "COMING THROUGH! PIG ASSAULT! Get out of my way, or become part of the floor!"
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Jump when the room turns!",
+  "hit": "You leave the floor just as it stops being the floor, and land neatly on a painting. Tanjiro lands beside you. Neither of you says a word, but you are both very impressed.",
+  "miss": "You are half a beat late and slide the whole length of the room into a cupboard. When the next drum sounds, the cupboard politely tips you out in exactly the right place."
+ },
+ "climax": "The master of the house has drums growing from his body. He used to be a writer. Everyone trampled over his pages and told him that they were worthless. In the middle of the fight, a sheet of paper drifts to the ground right under your foot.",
+ "climaxLine": {
+  "speaker": "Tanjiro",
+  "line": "Three claws, one after another! I can see the opening, but I can't reach it with my ribs like this. I need a second. Only one!"
+ },
+ "question2": "The page is under your foot. The drum is about to sound.",
+ "choices2": [
+  {
+   "label": "Step around the page",
+   "good": true
+  },
+  {
+   "label": "Pick it up and tell him it is good",
+   "good": true
+  },
+  {
+   "label": "Step on it and attack",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Someone Read It",
+   "text": "The drum misses a beat. It is all Tanjiro needs. As the writer fades, he asks in a small voice whether his work was any good, and you read the last line aloud to him. It was. It really was."
+  },
+  "silver": {
+   "title": "The Way Out",
+   "text": "The rooms fall still. Outside, Zenitsu is guarding a wooden box with his own body, badly bruised, because he heard that it was precious to somebody. He is still crying. He has not moved an inch."
+  },
+  "bronze": {
+   "title": "Footprint",
+   "text": "You get your opening and you win. But as you walk out through the ordinary, silent house, there is a dirty footprint in the centre of the page, and it is exactly your size."
+  }
+ }
+}

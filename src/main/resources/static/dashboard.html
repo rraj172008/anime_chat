@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Dashboard</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#f3f3f5">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="light">
+  <div class="haze" aria-hidden="true"><i></i></div>
+  <header class="bar">
+    <a class="emblem" href="/hub.html" data-emblem><span>Anime Chat</span></a>
+    <nav aria-label="Main"><a href="/app.html">Chat</a><a href="/story-mode.html">Story mode</a><a href="/dashboard.html" aria-current="page">Dashboard</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="head-row"><div><h1 id="d-title">Dashboard</h1><p id="d-sub">&nbsp;</p></div><div class="head-acts"><span data-support hidden></span><a class="boxed" href="/profile.html">Edit profile</a></div></div>
+    <div id="dash" class="dash"></div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/support.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>

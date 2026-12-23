@@ -3,25 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anime Chat</title>
-  <meta name="theme-color" content="#13202a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&display=swap">
-  <link rel="stylesheet" href="/css/chat-theme.css">
+  <title>Anime Chat | Chat</title>
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/chat.css">
 </head>
 <body>
-  <video class="bg-video" src="/video/bg.mp4" poster="/video/bg-poster.jpg"
-         autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="bg-veil"></div>
+  <div class="scene" id="scene"></div>
+  <canvas class="fx" id="fx"></canvas>
 
   <div class="app">
 
     <aside id="sidebar" class="sidebar" aria-label="Your conversations">
       <div class="side-top">
-        <a class="logo" href="#/">Anime Chat</a>
-        <button id="new-chat" class="btn btn-sm btn-primary" type="button">+ New chat</button>
-        <a class="btn btn-sm" href="/profile.html">My profile &amp; settings</a>
+        <a id="logo" class="logo" href="/hub.html">Anime Chat</a>
+        <nav class="side-nav" aria-label="Main"><a href="/hub.html">Home</a><a href="/story-mode.html">Story mode</a><a href="/dashboard.html">Dashboard</a></nav>
+        <button id="new-chat" class="btn btn-primary" type="button">New chat</button>
       </div>
 
       <nav id="conv-list" class="conv-list" aria-label="Conversations"></nav>
@@ -49,7 +46,7 @@
         <div class="home-inner">
           <header class="home-head">
             <h1 id="hello" class="greeting">Hello.</h1>
-            <p class="sub">Pick a friend to start chatting.</p>
+            <p class="sub">Who do you want to talk to?</p>
             <form id="search-form" class="search" role="search">
               <input id="search" type="search" placeholder="Search characters..." aria-label="Search characters" autocomplete="off" maxlength="100">
             </form>
@@ -79,12 +76,14 @@
 
   <script src="/js/api.js"></script>
   <script src="/js/ui.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/vibe.js"></script>
   <script src="/js/sidebar.js"></script>
   <script src="/js/gallery.js"></script>
   <script src="/js/voice.js"></script>
   <script src="/js/chat.js"></script>
   <script src="/js/memory.js"></script>
   <script src="/js/app.js"></script>
-  <script src="/js/bg.js"></script>
 </body>
 </html>

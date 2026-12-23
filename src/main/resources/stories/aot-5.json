@@ -1,0 +1,93 @@
+{
+ "slug": "aot-5",
+ "universe": "aot",
+ "part": 5,
+ "title": "Beyond the Last Wall",
+ "blurb": "One terrible charge. One basement key. And, at the very end, the sea.",
+ "art": [
+  {
+   "art": "walls-breach",
+   "prompt": "a ruined walled town at noon, craters and dust, horses gathering behind broken houses"
+  },
+  {
+   "art": "crater-dawn",
+   "prompt": "hundreds of riders with green smoke charging across a dusty field at a distant ruined wall"
+  },
+  {
+   "art": "sea-horizon",
+   "prompt": "soldiers in long cloaks standing barefoot at the edge of a wide bright ocean for the first time"
+  }
+ ],
+ "intro": "Back in Shiganshina, where it all started. The Beast sits far outside the town, throwing broken rock like rain. Behind the last standing houses, the survivors hold the reins of terrified horses. No one is left who has not already been brave once today.",
+ "opening": {
+  "speaker": "Erwin",
+  "line": "I won't lie to you. If we ride, most of us won't come back. If we stay, none of us will."
+ },
+ "question1": "The recruits are looking at one another. Some are shaking.",
+ "choices1": [
+  {
+   "label": "Stand beside Erwin and take your reins",
+   "trust": true,
+   "speaker": "Erwin",
+   "line": "Thank you. A commander can only give an order. Someone has to be the first to believe in it."
+  },
+  {
+   "label": "Ask him what it is all for",
+   "trust": true,
+   "speaker": "Erwin",
+   "line": "For those who fell yesterday. We're the ones who decide whether it meant something. That's all the living can do."
+  },
+  {
+   "label": "Look for a way to escape over the Wall",
+   "trust": false,
+   "speaker": "Erwin",
+   "line": "I won't stop you. But look back once before you go, and be certain you can carry what you see."
+  }
+ ],
+ "middle": "The plan is simple and awful. The riders charge with smoke and noise, so the Beast looks at them. Meanwhile Levi goes alone along a line of standing titans, using them like trees, toward the one spot nobody is watching.",
+ "middleLine": {
+  "speaker": "Levi",
+  "line": "Make a lot of noise. I'll handle the rest."
+ },
+ "talk": null,
+ "action": {
+  "type": "mash",
+  "label": "Ride! Do not stop!",
+  "hit": "Green smoke tears open around you. Stones hiss past. You are screaming, and so is everyone, and the sound is so large that for ten seconds it feels like you are winning.",
+  "miss": "Your horse goes down in the third volley. You roll, you get up, and you raise your flare gun and fire it on foot, because the plan does not say anything about horses."
+ },
+ "climax": "Smoke. Silence. Then, far away, a flash of steel moving faster than your eyes can follow, and the Beast falls. Later there is a key, a cellar and a book, and the world turns out to be far bigger and far sadder than any of you had guessed.",
+ "climaxLine": {
+  "speaker": "Armin",
+  "line": "There's still one thing I want to see. Will you come? I've waited since I was small."
+ },
+ "question2": "A year later you ride with them to the edge of the land. The water has no other side.",
+ "choices2": [
+  {
+   "label": "Run straight in with your boots on",
+   "good": true
+  },
+  {
+   "label": "Stand with Eren, who is not smiling",
+   "good": true
+  },
+  {
+   "label": "Turn back. You have seen enough of the world",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The Other Side of the Sea",
+   "text": "It is salt, exactly as Armin's book said. Hange is trying to pick up something with spines. Mikasa laughs, very quietly, and Armin holds out a shell to you as if it were the whole world, which today it is."
+  },
+  "silver": {
+   "title": "Salt and Silence",
+   "text": "You stand up to your ankles in the impossible blue. Eren points at the horizon and asks what is waiting there. Nobody has an answer, but nobody is standing alone."
+  },
+  "bronze": {
+   "title": "The Road Home",
+   "text": "From the hill you can hear them laughing in the waves. You tell your horse that you will come back one day. The horse, who has known you for years, is not convinced."
+  }
+ }
+}

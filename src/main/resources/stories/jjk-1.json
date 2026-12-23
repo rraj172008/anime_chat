@@ -1,0 +1,93 @@
+{
+ "slug": "jjk-1",
+ "universe": "jjk",
+ "part": 1,
+ "title": "The Finger in the Box",
+ "blurb": "The occult club has opened something that should never have been opened.",
+ "art": [
+  {
+   "art": "night-school",
+   "prompt": "a school at night with violet mist leaking from the windows, full moon"
+  },
+  {
+   "art": "endless-halls",
+   "prompt": "a school corridor bent out of shape by shadows, one flickering light"
+  },
+  {
+   "art": "night-school",
+   "prompt": "a torn school roof beneath a purple night sky"
+  }
+ ],
+ "intro": "It is the kind of thing old schools have: a wooden box, a charm covered in writing, and something dry and thin inside. The older members of your occult club want to unwrap it tonight. Your friend Yuji, who can outrun a car, is at the hospital, saying goodbye to his grandfather.",
+ "opening": {
+  "speaker": "Megumi",
+  "line": "You. You're from that club. Where is the box now? I need you to understand that people will die tonight if you don't tell me."
+ },
+ "question1": "A stranger your own age, dark uniform, very serious eyes.",
+ "choices1": [
+  {
+   "label": "Tell him everything, and run with him",
+   "trust": true,
+   "speaker": "Megumi",
+   "line": "You believed me right away. That will save about four minutes. Four minutes is a lot."
+  },
+  {
+   "label": "Call Yuji",
+   "trust": true,
+   "speaker": "Megumi",
+   "line": "Is this the friend who threw a shot put through a goalpost? ...Fine. But he stays outside."
+  },
+  {
+   "label": "Laugh. It must be a prank",
+   "trust": false,
+   "speaker": "Megumi",
+   "line": "I don't make jokes. Look up at the fourth floor and tell me what you see in the window."
+  }
+ ],
+ "middle": "The corridor is longer than it ought to be. The things in it have too many mouths. Megumi puts his hands together, and a pair of dogs steps out of his shadow, one white and one black. He is bleeding, and he is trying to stop you from noticing.",
+ "middleLine": {
+  "speaker": "Yuji",
+  "line": "Hey! Sorry for breaking the window. So those are curses? They're way uglier than I expected!"
+ },
+ "talk": null,
+ "action": {
+  "type": "mash",
+  "label": "Pull your clubmates free!",
+  "hit": "You have one by the sleeve and the other by the backpack, and you heave. They come loose with a horrible sound and land on you, both breathing. You have never loved gravity so much.",
+  "miss": "They will not come. Yuji takes hold of the back of your jacket and pulls on all three of you at once, and you all go skidding down the corridor in a heap."
+ },
+ "climax": "On the roof, the biggest one has Megumi in its fist. The only thing that harms a curse is cursed energy, and Yuji has none. Yuji looks at the thing in his hand. You can see precisely what he is thinking, and it is the worst idea anyone has ever had.",
+ "climaxLine": {
+  "speaker": "Yuji",
+  "line": "My grandpa told me to help people. He said I was strong enough for it. So what if I had cursed energy as well?"
+ },
+ "question2": "It is a rotten, thousand year old finger. He is lifting it to his mouth.",
+ "choices2": [
+  {
+   "label": "Trust him, and be ready to call him back",
+   "good": true
+  },
+  {
+   "label": "Distract the curse to buy him the second he needs",
+   "good": true
+  },
+  {
+   "label": "Hide behind the water tank",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "One in a Million",
+   "text": "Markings bloom over his skin, and something ancient laughs out of his mouth. You call his name, once. The laugh stops. \"Oh,\" says Yuji in his ordinary voice. \"It is fine, I have got him.\" Behind you a tall man with a blindfold and a bag of sweets begins to clap."
+  },
+  "silver": {
+   "title": "The Man with the Sweets",
+   "text": "It works. It should not have worked. A stranger in a blindfold turns up, leans in close to Yuji's face and says, delighted: \"Wow. It really is mixed in there.\" He offers you a rice cake. You take it. It has been that sort of night."
+  },
+  "bronze": {
+   "title": "Behind the Tank",
+   "text": "You hear the laugh, and you hear it stop. When you come out, they are all still alive, and Yuji is waving at you with a stranger's markings fading from his hand. \"You okay?\" he asks. He asks YOU that."
+  }
+ }
+}

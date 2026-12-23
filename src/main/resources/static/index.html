@@ -3,57 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anime Chat | Log in</title>
-  <meta name="theme-color" content="#13202a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&display=swap">
-  <link rel="stylesheet" href="/css/chalk-theme.css">
+  <title>Anime Chat</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
 </head>
-<body>
-  <video class="bg-video" src="/video/bg.mp4" poster="/video/bg-poster.jpg"
-         autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="bg-veil"></div>
-
-  <main class="stage">
-    <section class="panel" aria-labelledby="page-title">
-      <header class="brand">
-        <p class="eyebrow">welcome to</p>
-        <h1 id="page-title">Anime Chat</h1>
-        <p class="tagline">Chat with your favourite characters. They remember you.</p>
+<body class="landing">
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero-stage" id="stage">
+      <div class="layer back" data-depth="10"></div>
+      <div class="flare"></div>
+      <div class="layer mid" data-depth="22"></div>
+      <canvas class="fx" data-fx="embers"></canvas>
+      <div class="layer front" data-depth="46"></div>
+      <div class="shade"></div>
+      <div class="frame"></div>
+      <header class="bar">
+        <a class="emblem" href="#top" data-emblem aria-label="Anime Chat"></a>
+        <nav aria-label="Main">
+          <a href="#about">About</a>
+          <a href="/privacy.html">Privacy</a>
+          <a id="nav-contact" href="#contact" hidden>Contact</a>
+          <a href="#login">Log in</a>
+        </nav>
       </header>
+      <div class="intro">
+        <h1 id="title" aria-label="Anime Chat"></h1>
+        <p class="say" id="say">Talk to the characters you love. Step into the stories you never forgot.</p>
+        <span class="plate"><a class="btn btn-primary" href="#login">Begin</a></span>
+      </div>
+      <nav class="rail" aria-label="Page sections"><a href="#top" aria-label="Introduction" aria-current="true"></a><a href="#login" aria-label="Log in"></a><a href="#about" aria-label="About"></a></nav>
+      <a class="scroll-cue" href="#login">Scroll down</a>
+      <div class="blackout" id="blackout"></div>
+    </div>
+  </section>
 
+  <main>
+    <section class="gate" id="login">
+      <div class="window">
+        <h2>Enter</h2>
+        <p class="tagline">Your characters are waiting.</p>
       <form id="auth-form" data-mode="login" novalidate>
-        <div id="form-error" class="form-error hidden" role="alert"></div>
-
-        <div class="field">
-          <label for="email">Email</label>
-          <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
-          <div class="field-error" data-error-for="email"></div>
-        </div>
-
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="pw">
-            <input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="72">
-            <button class="toggle-pw" type="button">Show</button>
+          <div id="form-error" class="form-error hidden" role="alert"></div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+            <div class="field-error" data-error-for="email"></div>
           </div>
-          <div class="field-error" data-error-for="password"></div>
-        </div>
-
-        <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Log in</button>
-      </form>
-
-      <p class="alt"><a href="/forgot-password.html">Forgot your password?</a></p>
-      <p class="alt">New here? <a href="/register.html">Create an account</a></p>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" maxlength="72">
+              <button class="toggle-pw" type="button">Show</button>
+            </div>
+            <div class="field-error" data-error-for="password"></div>
+          </div>
+          <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+        <p class="alt"><a href="/forgot-password.html">Forgot your password?</a></p>
+        <p class="alt">New here? <a href="/register.html">Create an account</a></p>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <div>
+        <h2>About</h2>
+        <p>Anime Chat has two ways to play. In Chat, characters talk with you, remember you and can even speak out loud. In Story Mode, you walk into famous anime worlds, make the hard choices yourself and see where they lead.</p>
+      </div>
+      <div data-support hidden>
+        <h2>Support</h2>
+        <p>Anime Chat is built and run by one developer. If you enjoy it, your support will mean a lot.</p>
+        <p class="support-line"></p>
+      </div>
+      <div id="contact">
+        <h2 id="contact-title" hidden>Contact</h2>
+        <p id="contact-text" hidden>Questions, bugs or a story you want to see? Write to <a id="contact-link" href="#contact"></a>.</p>
+      </div>
     </section>
   </main>
+  <footer class="foot">
+    <span>A fan-made project. The anime and characters named here belong to their creators, who are not connected with this site.</span>
+    <a href="/privacy.html">Privacy</a>
+  </footer>
 
-  <footer class="page-foot"><a href="/privacy.html">Privacy</a></footer>
-
+  <script src="/js/site-config.js"></script>
   <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/landing.js"></script>
   <script src="/js/auth.js"></script>
-  <script src="/js/bg.js"></script>
+  <script src="/js/support.js"></script>
   <script src="/js/music.js"></script>
 </body>
 </html>

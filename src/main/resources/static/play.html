@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Play</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0d0b0b">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body>
+  <div class="play">
+    <header class="hud">
+      <a class="icon" id="back" href="/story-mode.html" aria-label="Leave the story, progress is saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div class="t"><b id="h-title">&nbsp;</b><small id="h-sub">&nbsp;</small></div>
+      <div class="meter" id="meter" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <button class="icon" id="restart" type="button" aria-label="Start this part again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button>
+      <button class="icon" id="snd" type="button" aria-label="Game sounds"></button>
+    </header>
+    <main class="board">
+      <div class="shot-pane" id="pane"><canvas class="fx" id="fx"></canvas><div class="painting" id="painting" hidden>Painting this scene for you...</div></div>
+      <div class="tale"><div class="tale-in" id="tale"></div></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/duel.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

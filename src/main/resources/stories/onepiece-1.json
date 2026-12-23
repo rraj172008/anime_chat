@@ -1,0 +1,93 @@
+{
+ "slug": "onepiece-1",
+ "universe": "onepiece",
+ "part": 1,
+ "title": "Three Swords at Dawn",
+ "blurb": "A tied-up swordsman, a cruel captain's son, and a boy in a straw hat with a terrible plan.",
+ "art": [
+  {
+   "art": "port-town",
+   "prompt": "a sunny seaside town with red roofs, a small naval base on a hill, a wooden pier"
+  },
+  {
+   "art": "desert-kingdom",
+   "prompt": "a dusty walled yard under a hot sun with a wooden post in the centre"
+  },
+  {
+   "art": "ship-dawn",
+   "prompt": "a tiny boat sailing out of a harbour at sunrise, golden sea"
+  }
+ ],
+ "intro": "Shells Town looks cheerful until you notice that nobody will speak the name of the Marine captain. In the yard of the base a man has been tied to a post for nine days. He says he is not hungry. His stomach strongly disagrees.",
+ "opening": {
+  "speaker": "Luffy",
+  "line": "Hey, that guy looks strong! I'm going to ask him to join my crew. You want to come and watch?"
+ },
+ "question1": "A little girl has climbed the wall with rice balls she made for the prisoner. The captain's son kicks them into the dirt.",
+ "choices1": [
+  {
+   "label": "Step between him and the girl",
+   "trust": true,
+   "speaker": "Zoro",
+   "line": "Hmph. You have guts. Get her out of here before that idiot remembers he has a gun."
+  },
+  {
+   "label": "Pick up the rice balls and hand them to the prisoner",
+   "trust": true,
+   "speaker": "Zoro",
+   "line": "...Give them here. All of them. Tell the kid they were delicious."
+  },
+  {
+   "label": "Pretend you did not see",
+   "trust": false,
+   "speaker": "Zoro",
+   "line": "You saw. I saw you see. Remember how that feels."
+  }
+ ],
+ "middle": "It turns out the swordsman made a deal: one month on the post, and the girl goes free. It turns out the captain's son never intended to keep it. Luffy hears this, becomes very quiet, and then punches the boy clean across the street.",
+ "middleLine": {
+  "speaker": "Zoro",
+  "line": "I have a promise to keep. I'm going to be the greatest swordsman there is. I'm not dying on a stick."
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Throw him the swords!",
+  "hit": "Three swords turn over in the sunlight. The ropes fall, and in one movement he has stopped every blade in the yard. One in each hand. And one, somehow, in his teeth.",
+  "miss": "Two swords reach him. The third hits a Marine on the head and bounces into place anyway. Luffy decides that this was the plan all along."
+ },
+ "climax": "The captain falls, and all over the yard, soldiers who have been afraid for years throw their caps in the air. But they are Marines, and Luffy has just announced loudly that he is a pirate. Koby, who came with you and dreams of joining the Marines, turns pale.",
+ "climaxLine": {
+  "speaker": "Koby",
+  "line": "If they think I'm with you, they will never let me enlist. What do I do?"
+ },
+ "question2": "Luffy looks at you and gives a very bad wink.",
+ "choices2": [
+  {
+   "label": "Start a loud fake fight with Koby",
+   "good": true
+  },
+  {
+   "label": "Tell the officer how brave Koby has been today",
+   "good": true
+  },
+  {
+   "label": "Stay out of it",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Salute",
+   "text": "Koby's lip bleeds, his application is accepted, and as your little boat leaves, the whole garrison stands along the harbour wall and salutes a pirate. They will all be punished for it. Not one of them lowers his hand."
+  },
+  "silver": {
+   "title": "A Crew of Three",
+   "text": "The officer believes just enough of it. You sail away with one swordsman, one captain and no food at all. Luffy laughs until he falls off the bow. He cannot swim."
+  },
+  "bronze": {
+   "title": "Low Tide",
+   "text": "Koby works it out by himself, in the end. Luffy pats you on the shoulder. \"Next time,\" he says, \"you just jump.\" You think about that for a very long way."
+  }
+ }
+}

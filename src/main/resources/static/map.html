@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Level map</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body>
+  <div class="backdrop" id="scene"></div>
+  <canvas class="fx" id="fx"></canvas>
+  <div class="map-page">
+    <header class="bar">
+      <a class="btn btn-sm" href="/story-mode.html">All universes</a>
+      <div class="map-title"><h1 id="u-name">&nbsp;</h1><p id="u-tag">&nbsp;</p></div>
+    </header>
+    <main class="track" id="track" aria-label="Parts"></main>
+    <section class="brief" id="brief" aria-live="polite"></section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>

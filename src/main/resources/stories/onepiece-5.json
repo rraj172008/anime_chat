@@ -1,0 +1,93 @@
+{
+ "slug": "onepiece-5",
+ "universe": "onepiece",
+ "part": 5,
+ "title": "Set Fire to the Flag",
+ "blurb": "They took Robin. The World Government says no one can get her back. Nobody asked the crew.",
+ "art": [
+  {
+   "art": "burning-fort",
+   "prompt": "a white judicial fortress standing over an endless waterfall in the sea, smoke and searchlights"
+  },
+  {
+   "art": "sea-storm",
+   "prompt": "a sea train racing across dark storm waves at night"
+  },
+  {
+   "art": "burning-fort",
+   "prompt": "a burning flag above a fortress at dusk, warships on a fiery sea"
+  }
+ ],
+ "intro": "Robin left without a goodbye. She said that she had never been your friend. Then a stranger tells you the truth: she gave herself up so that the Government would leave the rest of you alone. The train that took her crosses the open sea. In a storm. At night.",
+ "opening": {
+  "speaker": "Sanji",
+  "line": "A lady said goodbye with tears in her eyes and expected us not to notice. What do we look like, amateurs?"
+ },
+ "question1": "An old engineer has one more train. It has no brakes.",
+ "choices1": [
+  {
+   "label": "Climb aboard immediately",
+   "trust": true,
+   "speaker": "Zoro",
+   "line": "No brakes? Good. We were not planning on stopping."
+  },
+  {
+   "label": "Pack food for Robin. She will not have eaten",
+   "trust": true,
+   "speaker": "Sanji",
+   "line": "...You're a good one. Put the coffee in as well. She takes it black."
+  },
+  {
+   "label": "Ask whether she truly wants to be rescued",
+   "trust": false,
+   "speaker": "Luffy",
+   "line": "I don't know. So I'm going to go and ask her!"
+  }
+ ],
+ "middle": "The fortress stands on the edge of a hole in the sea. You go through the first gate, and the second. By the time you reach the roof of the courthouse all of you are bruised. Opposite, on the tower balcony, is Robin, in handcuffs, telling you to leave her alone and let her die.",
+ "middleLine": {
+  "speaker": "Robin",
+  "line": "I have enemies you can't even imagine. One day you will be tired of carrying me. I would rather it ended before that."
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Fire at the flag of the World Government!",
+  "hit": "Luffy says two words to Usopp. The shot arcs over the abyss, and the flag that no country dares to insult begins to burn. The entire island stops breathing.",
+  "miss": "The first shot falls short. Usopp calmly loads another and says that yours was \"for the wind\". The flag catches, and ten thousand soldiers forget to close their mouths."
+ },
+ "climax": "You have just declared war on the whole world. The lord of the tower is screaming. Robin is staring at the flames as if she has never seen fire before.",
+ "climaxLine": {
+  "speaker": "Luffy",
+  "line": "Robin! I still have not heard you say it! Say you want to live!"
+ },
+ "question2": "She is looking along the line, from face to face, until she gets to you.",
+ "choices2": [
+  {
+   "label": "\"We came for you. All of you. The enemies too.\"",
+   "good": true
+  },
+  {
+   "label": "Hold up the lunch box with her name on it",
+   "good": true
+  },
+  {
+   "label": "\"Hurry up, there are warships coming!\"",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "I Want to Live",
+   "text": "It starts as a whisper, breaks, and becomes a shout that crosses the whole abyss. She wants to live. She wants to go to sea with you. Luffy cracks his knuckles, and seven shadows on a courthouse roof step forward together."
+  },
+  "silver": {
+   "title": "Seven on a Roof",
+   "text": "She says it. Not loudly, and not without tears, but she says it. The drawbridge begins to fall. \"Right,\" says Zoro, drawing the third sword. \"Let us go and get her.\""
+  },
+  "bronze": {
+   "title": "Warships",
+   "text": "She laughs. It is wet and surprised, but it is a laugh. \"You are terrible at this,\" she calls to you across the gap. And then she says it after all, and that is all anybody was waiting for."
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "slug": "aot-4",
+ "universe": "aot",
+ "part": 4,
+ "title": "The Forest of Giants",
+ "blurb": "Something is hunting the expedition. It is fast, it is clever, and it is looking for one person.",
+ "art": [
+  {
+   "art": "plains-signals",
+   "prompt": "cavalry scouts crossing wide green plains with coloured smoke signals rising far away"
+  },
+  {
+   "art": "giant-forest",
+   "prompt": "a sunlit path through a forest of colossal trees, dust in the light beams"
+  },
+  {
+   "art": "deep-woods",
+   "prompt": "a dark green forest clearing with steam and cables stretched between giant trunks"
+  }
+ ],
+ "intro": "The 57th Expedition rides in a wide fan across the plains, and smoke signals pass orders from wing to wing. Then black smoke rises on the right. Then more. Then the entire right wing stops answering.",
+ "opening": {
+  "speaker": "Levi",
+  "line": "Keep your eyes forward. Panicking won't make your horse any faster."
+ },
+ "question1": "You have seen a tall figure running like a trained fighter. Nobody else has reported it.",
+ "choices1": [
+  {
+   "label": "Tell Levi exactly what you saw",
+   "trust": true,
+   "speaker": "Levi",
+   "line": "Running with form? ...Good eyes. Then it isn't some brainless giant. Stay close to me."
+  },
+  {
+   "label": "Fire a signal and hold formation",
+   "trust": true,
+   "speaker": "Levi",
+   "line": "Proper signal, proper place. At least one person here read the manual."
+  },
+  {
+   "label": "Keep quiet so you do not sound foolish",
+   "trust": false,
+   "speaker": "Levi",
+   "line": "Your face is saying something your mouth isn't. Next time, let me decide what is foolish."
+  }
+ ],
+ "middle": "The column turns into the forest of giant trees, where horses are nearly useless. No explanation. Behind you the hunter crashes through the trunks, closing fast. Eren, riding beside you, raises his hand to his mouth, ready to transform.",
+ "middleLine": {
+  "speaker": "Eren",
+  "line": "I can stop it! Why is nobody telling us what is going on? Do we fight, or do we trust them?"
+ },
+ "talk": {
+  "speaker": "Levi",
+  "opener": "You look like you want to ask me something. Ask. Quickly.",
+  "brief": "Mid chase on horseback through the giant forest. The player is a young scout unsure whether to trust orders. You are blunt and dry, but you care about your squad. You cannot reveal that there is a trap ahead.",
+  "fallback": "I don't know which choice is right. Nobody ever does. Pick the one you will regret least, and commit."
+ },
+ "action": {
+  "type": "timing",
+  "label": "Jump a fallen trunk at full gallop!",
+  "hit": "Your horse gathers itself and sails over. Bark explodes behind you where a hand has just closed on empty air.",
+  "miss": "Your horse clips the trunk and stumbles. A hand closes on the air just behind you, and Levi grabs your reins without even looking and drags you back into stride."
+ },
+ "climax": "Eren's knuckles are white. The hunter is thirty metres back. Every scout who drops behind to slow it down is buying seconds, and you can see exactly what those seconds cost.",
+ "climaxLine": {
+  "speaker": "Eren",
+  "line": "You have been watching this whole time too. Tell me. What do we do?"
+ },
+ "question2": "Eren is waiting for your answer.",
+ "choices2": [
+  {
+   "label": "\"Trust the squad. Ride.\"",
+   "good": true
+  },
+  {
+   "label": "\"Transform. Fight it now.\"",
+   "good": false
+  },
+  {
+   "label": "\"Ride, but I will stay at your side the whole way.\"",
+   "good": true
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The Trap Springs",
+   "text": "The trees open, a voice roars FIRE, and hundreds of steel cables pin the hunter in place. Levi lands on its hand and looks up at it, perfectly calm. Then he glances down at you and gives the smallest nod you have ever been proud of."
+  },
+  "silver": {
+   "title": "Held",
+   "text": "The trap holds. Eren breathes out for what seems the first time in an hour. \"You were right,\" he says. \"I hate that you were right.\" It is the closest thing to thanks you will get today."
+  },
+  "bronze": {
+   "title": "Too Soon",
+   "text": "Lightning splits the path. Eren holds the giant for a moment, but the column breaks and the trap closes on nothing. Levi gets everyone out. On the ride home he does not shout at you, which is worse."
+  }
+ }
+}

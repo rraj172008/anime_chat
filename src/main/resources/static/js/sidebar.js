@@ -6,6 +6,7 @@
 
   let items = [];
   let activeId = null;
+  let editing = false;      // do not redraw the list while a name is being typed
 
   function bucket(iso) {
     if (!iso) return 'Today';
@@ -21,6 +22,7 @@
   }
 
   function render() {
+    if (editing) return;
     const list = $('#conv-list');
     list.replaceChildren();
     if (!items.length) {
@@ -53,9 +55,64 @@
         remove(c);
       });
 
-      row.append(link, del);
+      const ren = el('button', 'conv-act');
+      ren.type = 'button';
+      ren.title = 'Rename';
+      ren.setAttribute('aria-label', 'Rename chat: ' + c.title);
+      ren.appendChild(pencil());
+      ren.addEventListener('click', () => edit(c, row));
+
+      row.dataset.id = String(c.id);
+      row.append(link, ren, del);
       list.appendChild(row);
     });
+  }
+
+  function pencil() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const v = document.createElementNS(NS, 'svg');
+    v.setAttribute('viewBox', '0 0 24 24');
+    v.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4');
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', 'currentColor');
+    p.setAttribute('stroke-width', '2');
+    p.setAttribute('stroke-linejoin', 'round');
+    v.appendChild(p);
+    return v;
+  }
+
+  /** Turns one row into a text box. Enter or clicking away saves, Esc cancels. */
+  function edit(c, row) {
+    const input = el('input', 'conv-edit');
+    input.maxLength = 60;
+    input.value = c.title;
+    input.setAttribute('aria-label', 'New name for this chat');
+    row.replaceChildren(input);
+    editing = true;
+    input.focus();
+    input.select();
+    let done = false;
+    async function finish(save) {
+      if (done) return;
+      done = true;
+      editing = false;
+      const t = input.value.replace(/\s+/g, ' ').trim();
+      if (save && t && t !== c.title) {
+        try {
+          const r = await api.put('/api/conversations/' + c.id + '/title', { title: t });
+          c.title = r.title;
+          App.toast('Chat renamed');
+        } catch (e) { App.fail(e); }
+      }
+      refresh();
+    }
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+      if (e.key === 'Escape') { e.stopPropagation(); finish(false); }
+    });
+    input.addEventListener('blur', () => finish(true));
   }
 
   async function refresh() {
@@ -100,7 +157,7 @@
     if (me.role === 'ADMIN') $('#admin-link').classList.remove('hidden');
 
     $('#logout').addEventListener('click', async () => {
-      try { await api.post('/api/auth/logout'); } finally { window.location.replace('/login.html'); }
+      try { await api.post('/api/auth/logout'); } finally { window.location.replace('/'); }
     });
 
     $('#new-chat').addEventListener('click', () => {
@@ -118,6 +175,15 @@
   App.sidebar = {
     init,
     refresh,
+    /** Used by the Rename button in the chat header. */
+    rename(id) {
+      const row = $('#conv-list .conv[data-id="' + Number(id) + '"]');
+      const c = items.find((x) => x.id === id);
+      if (!row || !c) return;
+      document.body.classList.add('nav-open');
+      row.scrollIntoView({ block: 'nearest' });
+      edit(c, row);
+    },
     setActive(id) { activeId = id; render(); },
   };
 })();

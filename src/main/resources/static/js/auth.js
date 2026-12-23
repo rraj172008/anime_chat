@@ -6,7 +6,7 @@
 
   const mode = form.dataset.mode; // login | register | admin
   const ENDPOINT = { login: '/api/auth/login', register: '/api/auth/register', admin: '/api/auth/admin-login' };
-  const NEXT = { login: '/app.html', register: '/app.html', admin: '/admin/index.html' };
+  const NEXT = { login: '/hub.html', register: '/hub.html', admin: '/admin/index.html' };
 
   const formError = document.getElementById('form-error');
   const submitBtn = document.getElementById('submit-btn');

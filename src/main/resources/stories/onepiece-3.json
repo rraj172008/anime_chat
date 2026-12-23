@@ -1,0 +1,93 @@
+{
+ "slug": "onepiece-3",
+ "universe": "onepiece",
+ "part": 3,
+ "title": "Cherry Blossoms in Winter",
+ "blurb": "A sick navigator, a castle on a mountain, and a reindeer who thinks he is a monster.",
+ "art": [
+  {
+   "art": "snow-harbor",
+   "prompt": "a frozen shoreline with snowy cliffs and drum-shaped mountains in the distance"
+  },
+  {
+   "art": "snow-cabin",
+   "prompt": "a small warm cabin in deep snow at night beneath sheer mountains"
+  },
+  {
+   "art": "wisteria-night",
+   "prompt": "pink snow drifting like blossom over a dark snowy castle on a mountain peak"
+  }
+ ],
+ "intro": "Nami has a fever that will not break, and the only doctor left on this island lives at the top of a mountain with vertical sides. There is no lift. Luffy ties her onto his back, puts his hat on her head, and looks up.",
+ "opening": {
+  "speaker": "Luffy",
+  "line": "It's just a steep hill. Hold on tight, Nami. I'm not going to drop you."
+ },
+ "question1": "The snow is up to your waist and the wind bites.",
+ "choices1": [
+  {
+   "label": "Walk in front and break the wind for them",
+   "trust": true,
+   "speaker": "Luffy",
+   "line": "Hey, it's warmer now! ...Oh. It's you. Your eyebrows are frozen. That's so cool!"
+  },
+  {
+   "label": "Carry the blankets and climb below in case they slip",
+   "trust": true,
+   "speaker": "Luffy",
+   "line": "If I fall, you catch Nami. Not me. Nami. Promise!"
+  },
+  {
+   "label": "Suggest waiting for better weather",
+   "trust": false,
+   "speaker": "Luffy",
+   "line": "She doesn't have better weather. Let's go."
+  }
+ ],
+ "middle": "You wake in a castle that smells of medicine. A very old, very loud doctor is chasing Luffy with a knife. Behind the door, hiding with completely the wrong half of his body, is a small reindeer in a pink hat.",
+ "middleLine": {
+  "speaker": "Chopper",
+  "line": "I-I'm not hiding! And I don't care that you all want to talk to me! Stupid! ...What did you want to talk about?"
+ },
+ "talk": null,
+ "action": {
+  "type": "timing",
+  "label": "Catch him before he runs off!",
+  "hit": "You step sideways and he walks straight into a hug. He freezes. Then, extremely slowly, his ears come up.",
+  "miss": "He is gone in a puff of snow. You sit down in the corridor and wait. An hour later a pink hat appears round the corner. \"Are you cold?\" it asks."
+ },
+ "climax": "Chopper once had a friend, a terrible doctor with a wonderful idea: he wanted to make cherry trees bloom in the snow, so that people here would remember how to hope. Everyone called them both monsters. Now the old king has come back to take the castle, and he is laughing at their flag.",
+ "climaxLine": {
+  "speaker": "Chopper",
+  "line": "That flag isn't just a rag. It's a promise. If you laugh at it, I'll never forgive you!"
+ },
+ "question2": "The battle ends. The moon is up. Luffy is yelling at Chopper to join, and Chopper is yelling back that he is a reindeer and a monster and has a blue nose.",
+ "choices2": [
+  {
+   "label": "\"Good. We collect monsters. Come on.\"",
+   "good": true
+  },
+  {
+   "label": "Say nothing and hold out his hat",
+   "good": true
+  },
+  {
+   "label": "\"Maybe he should stay where it is safe.\"",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "The Doctor's Dream",
+   "text": "You are halfway down in a flying sledge when the cannons fire. Pink dust climbs into the clouds, and the snow above the whole kingdom turns the colour of spring. The little reindeer cries all the way to the ship, and you all pretend to look at the sky."
+  },
+  "silver": {
+   "title": "A Blue Nose",
+   "text": "He looks at the hat. He looks at you. \"SHUT UP! LET'S GO!\" Luffy bellows, which settles it. The snow is falling pink by the time you reach the shore."
+  },
+  "bronze": {
+   "title": "A Letter from the Mountain",
+   "text": "Luffy ignores you completely and invites him anyway. On the ship, Chopper bandages your frozen fingers very gently. \"You were trying to be kind,\" he says. \"You just did it wrong.\""
+  }
+ }
+}

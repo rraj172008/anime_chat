@@ -1,0 +1,98 @@
+{
+ "slug": "demonslayer-4",
+ "universe": "demonslayer",
+ "part": 4,
+ "title": "The Infinity Train",
+ "blurb": "Two hundred passengers are having wonderful dreams. None of them will wake up.",
+ "art": [
+  {
+   "art": "night-train",
+   "prompt": "a steam train rushing through moonlit countryside, glowing windows"
+  },
+  {
+   "art": "void-domain",
+   "prompt": "a surreal starry dreamscape with a glowing horizon"
+  },
+  {
+   "art": "crater-dawn",
+   "prompt": "first light of dawn over a derailed train and a lone standing figure with a flame-like cloak"
+  }
+ ],
+ "intro": "You find the Flame Hashira by following the sound of someone shouting the word \"delicious\" once for each bite. There are eleven empty lunch boxes next to him. A tired conductor comes by, clips your ticket with a trembling hand, and you suddenly feel terribly sleepy.",
+ "opening": {
+  "speaker": "Rengoku",
+  "line": "DELICIOUS! Come and sit down! You may stay at my side, all of you, and I shall take care of you!"
+ },
+ "question1": "You are home. It is a summer evening. Everyone you have ever missed is sitting around the table, and somebody has laid a place for you.",
+ "choices1": [
+  {
+   "label": "Thank them, say goodbye, and look for the way out",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "You're crying in your sleep as well... I know. I know. I wanted to stay too."
+  },
+  {
+   "label": "Look for what is wrong in the dream",
+   "trust": true,
+   "speaker": "Tanjiro",
+   "line": "You noticed? The sun isn't warm in there. Nezuko's fire woke me. Come, we have to hurry!"
+  },
+  {
+   "label": "Sit down at the table, just for a minute",
+   "trust": false,
+   "speaker": "Tanjiro",
+   "line": "WAKE UP! Please, wake up! ...Oh, thank goodness. You were smiling. That's what scared me."
+  }
+ ],
+ "middle": "The demon has become the train. The walls are breathing, and the seats have grown teeth. Two hundred sleeping people, eight carriages. Rengoku does the arithmetic in half a second, and seems to find the result encouraging.",
+ "middleLine": {
+  "speaker": "Rengoku",
+  "line": "I shall protect five carriages! You protect the rest! Don't let a single passenger be harmed! That's all!"
+ },
+ "talk": {
+  "speaker": "Rengoku",
+  "opener": "You're frightened, and still you're standing! Splendid! Tell me, what do you fight for?",
+  "brief": "On the roof of a speeding night train between two battles. The player is a young demon slayer. You are thunderously cheerful, warm and sincere, with total conviction about protecting the weak.",
+  "fallback": "A fine answer! Set your heart ablaze and hold on to it. I shall hold on to it as well!"
+ },
+ "action": {
+  "type": "mash",
+  "label": "Hold the carriage together!",
+  "hit": "You brace the door with your back and cut, and cut, and do not stop. When the engine finally leaps the rails, not one passenger in your carriage has so much as a scratch.",
+  "miss": "The door gives way, and a wave of fire passes over your shoulder and puts it right. Five carriages, and he still had time for yours. \"Well fought!\" he bellows, and is gone."
+ },
+ "climax": "The train lies on its side in the grass. Everyone is alive. Then something lands in the dust, tattooed and smiling, and far stronger than anything you met tonight. It offers Rengoku eternal life. He refuses at once, as politely as one refuses more tea. The sun is one hour away.",
+ "climaxLine": {
+  "speaker": "Rengoku",
+  "line": "Growing old and dying is what makes people beautiful. I won't become a demon, whatever the reason."
+ },
+ "question2": "You cannot match them. Everybody knows it, even you.",
+ "choices2": [
+  {
+   "label": "Hold the line around the passengers, as he asked",
+   "good": true
+  },
+  {
+   "label": "Shout to him that dawn is coming",
+   "good": true
+  },
+  {
+   "label": "Run at the demon in a rage",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Set Your Heart Ablaze",
+   "text": "The sun comes up. The demon flees from it, and Tanjiro screams after him that Rengoku won, because nobody died here tonight. The Flame Hashira is smiling. Not at you, but past you, at someone only he can see, who is telling him that he did well."
+  },
+  "silver": {
+   "title": "Two Hundred Tickets",
+   "text": "They climb out, one by one, blinking at the morning: a mother, a clerk, two students. None of them will ever know. You stand guard next to him until the crows arrive, and you keep your back straight, because he would have."
+  },
+  "bronze": {
+   "title": "What He Asked",
+   "text": "He has to save you before anything else, and it costs him a breath he did not have to spare. He forgives you for it with one look. You will spend many years growing into that forgiveness."
+  }
+ }
+}

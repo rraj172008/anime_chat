@@ -1,0 +1,93 @@
+{
+ "slug": "naruto-3",
+ "universe": "naruto",
+ "part": 3,
+ "title": "The Weight of Hard Work",
+ "blurb": "The Chunin Exams. One boy who cannot use ninjutsu, and an opponent nobody has ever touched.",
+ "art": [
+  {
+   "art": "leaf-village",
+   "prompt": "a grand ninja arena on a bright day, banners, crowds as tiny dots"
+  },
+  {
+   "art": "twin-falls",
+   "prompt": "a stone battle arena with swirling sand and dust in light beams"
+  },
+  {
+   "art": "moon-rooftop",
+   "prompt": "a hospital rooftop at dusk, a lone silhouette practising under a big moon"
+  }
+ ],
+ "intro": "You are on the medical team at the preliminaries, which mostly means bandages and a good view. The board stops on two names: Rock Lee and Gaara of the Sand. Beside you Lee is vibrating with joy, and across the floor Gaara has not blinked in several minutes.",
+ "opening": {
+  "speaker": "Rock Lee",
+  "line": "At last! I will show everyone that hard work can surpass any genius! Please watch me closely!"
+ },
+ "question1": "Lee turns to you just before he jumps down.",
+ "choices1": [
+  {
+   "label": "Give him a huge thumbs up",
+   "trust": true,
+   "speaker": "Rock Lee",
+   "line": "YES! Your youthful spirit burns brightly! I shall carry it onto the field!"
+  },
+  {
+   "label": "Warn him about the sand",
+   "trust": true,
+   "speaker": "Rock Lee",
+   "line": "You noticed that it moves by itself as well! Then I simply need to be faster than something that never sleeps."
+  },
+  {
+   "label": "Tell him to forfeit",
+   "trust": false,
+   "speaker": "Rock Lee",
+   "line": "You are kind to worry. But if I step back today, I will be stepping back for my whole life."
+  }
+ ],
+ "middle": "Every kick stops against a wall of sand. Then up in the stands Guy raises his thumb, and Lee sits down and calmly unbuckles the weights around his ankles. He drops them. The floor breaks. The entire hall goes quiet.",
+ "middleLine": {
+  "speaker": "Kakashi",
+  "line": "He was wearing those the entire time? Guy, that's completely excessive."
+ },
+ "talk": null,
+ "action": {
+  "type": "mash",
+  "label": "Cheer with everything you have!",
+  "hit": "The shout begins with you, then Naruto, then the whole balcony. Lee vanishes. A kick lands clean on Gaara's cheek, and for the first time in his life the boy from the Sand is touched.",
+  "miss": "Your voice cracks halfway, but Naruto picks it up and does not stop. Lee vanishes. One kick lands, clean and impossible, and Gaara's eyes grow wide."
+ },
+ "climax": "Lee opens gate after gate and moves like a green comet, but the sand is patient. When it is over he lies on the stone, unconscious, and still he slowly gets to his feet and takes his stance. He does not even know that he is standing.",
+ "climaxLine": {
+  "speaker": "Guy",
+  "line": "Lee... that's enough. You have already proved it. You have proved all of it."
+ },
+ "question2": "It is weeks later. The doctors say Lee may never fight again. You find him on the hospital roof, doing push ups in the dark.",
+ "choices2": [
+  {
+   "label": "Get down and do them next to him",
+   "good": true
+  },
+  {
+   "label": "Tell him the truth, and that you will help him find a way",
+   "good": true
+  },
+  {
+   "label": "Quietly close the door and leave",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "A Genius of Hard Work",
+   "text": "You make it to thirty. He makes it to three hundred, crying and grinning. Months later, when the surgery works, the first letter he sends is to you. It is mostly exclamation marks."
+  },
+  "silver": {
+   "title": "One More",
+   "text": "He listens. He nods. \"Then we shall begin with one,\" he says, and he does one, and it takes him a full minute, and it is the bravest thing you have ever seen."
+  },
+  "bronze": {
+   "title": "The Closed Door",
+   "text": "Through the door you hear him counting, on and on, all alone. In the morning there is a note on your desk, thanking you for the bandages."
+  }
+ }
+}

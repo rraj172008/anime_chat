@@ -4,18 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anime Chat | Privacy</title>
-  <meta name="theme-color" content="#13202a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Patrick+Hand&display=swap">
-  <link rel="stylesheet" href="/css/chalk-theme.css">
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
 </head>
 <body>
-  <video class="bg-video" src="/video/bg.mp4" poster="/video/bg-poster.jpg"
-         autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="bg-veil"></div>
-
-  <main class="stage top">
+  <div class="backdrop"><div class="pic on art-falls"></div></div>
+  <canvas class="fx" data-fx="snow"></canvas>
+  <a class="emblem corner" href="/" data-emblem><span>Anime Chat</span></a>
+  <main class="center-stage">
     <section class="sheet" aria-labelledby="page-title">
       <p class="back"><a href="/">&larr; back to Anime Chat</a></p>
       <h1 id="page-title">Privacy</h1>
@@ -25,12 +23,15 @@
       <ul>
         <li>Your username, email address and a scrambled (hashed) version of your password. We never store the password itself.</li>
         <li>Optional details you add on your profile: date of birth, phone number and profile picture.</li>
+        <li>Your progress in Story Mode: the choices you make, the endings you find and the lines you type in a story.</li>
         <li>Your conversations with the characters, and short notes the characters remember about you so chats feel continuous.</li>
       </ul>
 
       <h2>Who else sees it</h2>
       <ul>
         <li><strong>AI provider:</strong> to write a reply, the recent messages of that chat and the character's saved notes about you are sent to Google's Gemini service.</li>
+        <li><strong>Stories:</strong> what you type to a character inside a story, and the idea you give for a Wild Card story, are also sent to Gemini. If automatic story pictures are switched on, a short description of the scene (never your personal details) is sent to Cloudflare to paint it.</li>
+        <li><strong>Support button:</strong> it shows a UPI QR code. Any payment happens in your own UPI app, and this site never sees or stores your payment details.</li>
         <li><strong>Pictures:</strong> profile and character pictures are stored with Cloudinary.</li>
         <li><strong>Email:</strong> password reset emails are sent through Brevo.</li>
         <li><strong>Voice:</strong> the microphone button uses your browser's own speech recognition, which in Chrome and Edge is run by the browser's maker. When a character reads a reply aloud, the text of that reply is sent to Google's speech service. We do not keep any audio.</li>
@@ -40,7 +41,7 @@
       <h2>Cookies and browser storage</h2>
       <ul>
         <li>A sign-in cookie keeps you logged in, and a security cookie protects forms from forged requests.</li>
-        <li>Your browser remembers whether the music is playing or muted, and whether voice replies are on. This stays on your device.</li>
+        <li>Your browser remembers whether the music is playing or muted, whether voice replies are on, and whether game sounds are on. This stays on your device.</li>
       </ul>
 
       <h2>Password reset</h2>
@@ -56,11 +57,12 @@
       <h2>Logs and limits</h2>
       <p>To stop abuse, the server counts sign-in and reset attempts per network address for a short time.</p>
 
-      <p class="alt"><a href="/">Back to login</a></p>
+      <p class="alt"><a href="/">Back to the front page</a></p>
     </section>
   </main>
 
-  <script src="/js/bg.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/fx.js"></script>
   <script src="/js/music.js"></script>
 </body>
 </html>

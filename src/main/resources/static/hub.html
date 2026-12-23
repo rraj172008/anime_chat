@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | My anime universe</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#0b0a0a">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="hub-page">
+  <div class="backdrop" id="scene"></div>
+  <canvas class="fx" id="fx"></canvas>
+  <div class="hub">
+    <header class="bar">
+      <a class="emblem" href="/hub.html" data-emblem><span>Anime Chat</span></a>
+      <nav aria-label="Main"><span data-support="Support me" hidden></span><a id="admin-link" class="navlink" href="/admin/index.html" hidden>Admin</a><a class="boxed" href="/dashboard.html">Dashboard</a></nav>
+    </header>
+    <main class="hub-mid">
+      <h1>My anime universe</h1>
+      <div class="modes">
+        <a class="orb chat" href="/app.html" data-scene="chat-lounge"><i></i><span><b>Chat</b><small>Talk to your characters</small></span></a>
+        <a class="orb story" href="/story-mode.html" data-scene="walls-dusk"><i></i><span><b>Story mode</b><small id="story-sub">Play the legends</small></span></a>
+      </div>
+    </main>
+    <footer class="hub-foot">
+      <a class="idcard" href="/profile.html" aria-label="Your profile"><span id="me-face" class="face"></span><span><b id="me-name">&nbsp;</b><small id="me-rank">&nbsp;</small></span></a>
+      <button class="boxed" type="button" data-logout>Log out</button>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/hub.js"></script>
+  <script src="/js/support.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>

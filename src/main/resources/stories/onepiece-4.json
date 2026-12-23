@@ -1,0 +1,98 @@
+{
+ "slug": "onepiece-4",
+ "universe": "onepiece",
+ "part": 4,
+ "title": "The Kingdom of Sand",
+ "blurb": "A princess is trying to stop a war with nothing except her own voice.",
+ "art": [
+  {
+   "art": "desert-kingdom",
+   "prompt": "travellers crossing golden dunes toward a domed desert city at noon"
+  },
+  {
+   "art": "crater-dawn",
+   "prompt": "two armies in dust clouds outside a desert city, low orange sun"
+  },
+  {
+   "art": "rain-valley",
+   "prompt": "the first rain falling on a desert city, water running down stone streets"
+  }
+ ],
+ "intro": "Six days across the desert on foot. Princess Vivi has not complained once, although Luffy has complained in several new languages. Behind the dunes a rebel army is marching on the capital, and the man who arranged it all is sitting in a casino, sipping wine.",
+ "opening": {
+  "speaker": "Vivi",
+  "line": "If I can stand in front of them and explain, nobody has to be hurt. Not one person. I can still stop this."
+ },
+ "question1": "Luffy stops walking. He says she is lying to herself, and that somebody will get hurt. They are about to come to blows.",
+ "choices1": [
+  {
+   "label": "Tell Vivi to bet our lives as well, not only hers",
+   "trust": true,
+   "speaker": "Vivi",
+   "line": "...You would really do that? You're not even from here. Why are you all so stupid, and why am I crying?"
+  },
+  {
+   "label": "Pour her the last of your water",
+   "trust": true,
+   "speaker": "Vivi",
+   "line": "That was your last cup. You hid it from Luffy for two days, I saw you. Thank you."
+  },
+  {
+   "label": "Tell them both to be quiet and walk",
+   "trust": false,
+   "speaker": "Vivi",
+   "line": "Walking I can do. It's the thinking I can't turn off."
+  }
+ ],
+ "middle": "The capital. The dust is so thick that friends are striking friends. High in the clock tower there is a bomb set for half past four. You all roll down your sleeves to show the mark on your left arms, an X beneath a white bandage, so nobody can be fooled by a double.",
+ "middleLine": {
+  "speaker": "Zoro",
+  "line": "If we get separated, look for the mark. If you see me without it, hit me. You won't get the chance twice."
+ },
+ "talk": {
+  "speaker": "Vivi",
+  "opener": "While we run! What if they can't hear me? What if I'm simply not loud enough?",
+  "brief": "Running through a besieged desert capital with minutes left before a bomb goes off. The player is one of the pirates helping you. You are a brave, compassionate princess at the limit of your strength.",
+  "fallback": "Then I'll shout again. And again, until I have no voice left. Come on!"
+ },
+ "action": {
+  "type": "sequence",
+  "label": "Race up the clock tower!",
+  "hit": "Up, left, up, right. Usopp becomes a springboard, Nami is a step, Zoro is the wall, and you throw Vivi the last ten metres. She cuts the fuse with one second left on the clock.",
+  "miss": "You miss a hold and lose four seconds. Chopper catches you with both hooves and flings you upward with a roar. The fuse goes out so late that you can smell it."
+ },
+ "climax": "The bomb is on a timer as well. It will go off whatever you do. A guardian who has served the royal family since Vivi was a baby smiles, spreads his great wings, and lifts it into the sky. The light is white, and still, below, they do not stop fighting.",
+ "climaxLine": {
+  "speaker": "Vivi",
+  "line": "Please, stop! Please... stop fighting! STOP FIGHTING!"
+ },
+ "question2": "Nobody can hear her above the noise.",
+ "choices2": [
+  {
+   "label": "Shout with her until your voice is gone",
+   "good": true
+  },
+  {
+   "label": "Ring the great bell of the tower",
+   "good": true
+  },
+  {
+   "label": "Pull her down to safety",
+   "good": false
+  }
+ ],
+ "endings": {
+  "gold": {
+   "title": "Rain",
+   "text": "Something heavy crashes out of the ground and lands a long way off, and Luffy has won. A drop hits your cheek. Then another. After three years it rains on Alabasta, and at last, in the hush, everyone hears one tired voice asking them to go home."
+  },
+  "silver": {
+   "title": "The Mark on Your Arm",
+   "text": "Weeks later she stands on the shore, unable to come with you and unable to say so. Nobody on deck answers, in case the Marines hear. You all simply turn your backs and raise your left arms."
+  },
+  "bronze": {
+   "title": "After the Rain",
+   "text": "The rain comes. The war ends. She thanks you, and means it. But you keep on hearing how small her voice was up there, and how nobody joined in."
+  }
+ }
+}

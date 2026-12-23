@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anime Chat | Story mode</title>
+  <meta name="description" content="Chat with anime characters who remember you, and play through interactive anime stories.">
+  <meta name="theme-color" content="#f3f3f5">
+  <link rel="preload" href="/fonts/animechat-rune.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/game.css">
+</head>
+<body class="light">
+  <div class="haze" aria-hidden="true"><i></i></div>
+  <header class="bar">
+    <a class="emblem" href="/hub.html" data-emblem><span>Anime Chat</span></a>
+    <nav aria-label="Main"><a href="/app.html">Chat</a><a href="/story-mode.html" aria-current="page">Story mode</a><a href="/dashboard.html">Dashboard</a></nav>
+  </header>
+  <div class="ghost" aria-hidden="true">Universe</div>
+  <main class="wrap">
+    <div class="head-row">
+      <div><h1>Choose universe</h1><p id="sub">Every world has five parts. Finish one to open the next.</p></div>
+      <button id="help-btn" class="boxed" type="button">Instructions</button>
+    </div>
+    <div id="realms" class="realms" aria-live="polite"></div>
+  </main>
+  <dialog id="help" class="scroll" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li><span class="gem">1</span><span><b>Pick a universe</b>Each one is a map with parts. You start at part 1, and every part you finish opens the next.</span></li>
+      <li><span class="gem">2</span><span><b>You are in the story</b>Read, then choose what to do. Characters remember whether you stood by them.</span></li>
+      <li><span class="gem">3</span><span><b>React when it matters</b>Now and then you get a quick challenge: tap fast, stop the marker, or repeat the arrows. Missing never ends the story, but it changes it.</span></li>
+      <li><span class="gem">4</span><span><b>Earn stars and points</b>Every part has three endings worth one, two or three stars. A first finish gives 100 points, better endings give more, and points raise your rank.</span></li>
+      <li><span class="gem">5</span><span><b>Play the Wild Card</b>Type any idea and the AI writes a new part that only you can see.</span></li>
+    </ol>
+    <div class="dlg-row"><button id="help-ok" class="btn btn-primary" type="button">Got it</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/x.js"></script>
+  <script src="/js/universes.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/story-mode.js"></script>
+  <script src="/js/music.js"></script>
+</body>
+</html>
