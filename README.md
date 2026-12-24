@@ -1,47 +1,223 @@
-# Anime Chat: game version
+# ✦ Anime Chat
 
-## Install (Windows, about 2 minutes)
-1. Stop the running site (Ctrl+C).
-2. Unzip this folder **into your project folder**, next to `pom.xml`. You should see `anime_chat/anime-chat-game/install.ps1`.
-3. In the VS Code terminal, in the project folder:
-   ```
-   powershell -ExecutionPolicy Bypass -File anime-chat-game\install.ps1
-   powershell -ExecutionPolicy Bypass -File run.ps1
-   ```
-4. The first run may create a file called `.env` and tell you which settings to fill in. Do it once; `run.ps1` reads it every time after that.
-5. Open http://localhost:8080 and press Ctrl+F5.
+### Your favourite anime characters. Your conversations. Your world.
 
-The log should say `Migrating schema ... to version "12 - generated stories"` and `Story catalogue: 26 stories loaded`.
+Anime Chat is an AI-powered platform that lets you interact with your favourite anime characters through immersive, character-driven conversations.
 
-**If you start it yourself, use `mvn clean spring-boot:run`, not just `mvn spring-boot:run`.** Without `clean`, old compiled classes of the removed features stay behind and the site will not start.
+Ever wanted to have a conversation with Levi Ackerman, debate with Light Yagami, or simply talk to your favourite anime character?
 
-## Installing by hand
-Copy `src` over your project's `src`, then remove every file listed in `removed.txt`.
-**Do not delete the migration files V9, V10 and V11.** They have already run on your database, and Flyway refuses to start if they disappear. The tables they made simply sit unused.
+Now you can.
 
-## Automatic story pictures (optional, free)
-Every scene already has built-in artwork. With a free Cloudflare account the site also paints its own picture for each scene the first time someone reaches it, saves it to your Cloudinary, and reuses it forever.
-1. Make an account at dash.cloudflare.com.
-2. Copy your **Account ID** (Workers AI page, "Use REST API") and create a **Workers AI** API token there.
-3. Put them in `.env` as `CF_ACCOUNT_ID` and `CF_API_TOKEN`, and add the same two in Render under Environment.
+Anime Chat brings fictional characters to life through AI, giving each character a distinct personality, conversational style, and unique way of interacting.
 
-Cost: Cloudflare's free plan gives 10,000 "neurons" a day and stops with an error beyond that, so stay on the free plan and there is no bill. One picture should cost roughly 80. Full coverage is about 81 pictures, once. `STORY_IMAGES_PER_DAY` (default 120) is an extra brake.
+🌐 **Live Website:** [Visit Anime Chat](https://animechat-final.onrender.com)
 
-## Your own pictures
-Log in as admin, then Admin > Story pictures (`/admin/stories.html`). Upload, repaint or remove the picture of any scene. JPG or PNG, up to 2 MB, wide pictures look best.
+---
 
-## Settings
-| Name | Needed | What for |
-|---|---|---|
-| all the ones you already have | yes | unchanged |
-| `CF_ACCOUNT_ID`, `CF_API_TOKEN` | no | automatic pictures |
-| `STORY_IMAGES_PER_DAY` | no | default 120 |
-| `WILDCARD_PER_DAY` | no | AI stories per player per day, default 5 |
+## ✨ Features
 
-Contact link on the front page: put your email in `src/main/resources/static/js/site-config.js`. Until then the link stays hidden.
+- **AI-Powered Conversations:** Chat with anime characters using Google's Gemini API.
+- **Character Personalities:** Each character has their own personality, tone, behaviour, and conversational style.
+- **Conversation History:** Access your previous conversations whenever you need them.
+- **Long-Term Memory:** Preserve important conversational context to make interactions more continuous.
+- **Multiple Characters:** Explore and interact with characters from different anime universes.
+- **New Conversations:** Start fresh conversations with your favourite characters.
+- **Conversation Management:** Rename and delete conversations to keep things organised.
+- **User-Friendly Interface:** A clean, immersive interface designed to make conversations enjoyable.
+- **Responsive Design:** Access the platform across different screen sizes.
 
-## Adding a story
-Copy any file in `src/main/resources/stories`, change `slug`, `universe`, `part` and the text, and restart. Universes are listed in `static/js/universes.js`.
+---
 
-## Licences
-Fonts: Caesar Dressing (narrowed and renamed) and Mulish, both SIL Open Font License, see `static/fonts/LICENSES.txt`. The scene artwork was made for this project.
+## 🎭 Characters
+
+Anime Chat brings together characters from different anime series.
+
+Some of the characters include:
+
+| Character | Anime |
+|---|---|
+| Levi Ackerman | Attack on Titan |
+| Eren Yeager | Attack on Titan |
+| Mikasa Ackerman | Attack on Titan |
+| Light Yagami | Death Note |
+| L Lawliet | Death Note |
+| Kiyotaka Ayanokoji | Classroom of the Elite |
+| Madara Uchiha | Naruto |
+| Gaara | Naruto |
+| Izuku Midoriya | My Hero Academia |
+| Akaza | Demon Slayer |
+| Armin Arlert | Attack on Titan |
+
+*More characters and interactions will be added as the platform evolves.*
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
+
+**Backend**
+- Java 21
+- Spring Boot
+- Maven
+
+**Database**
+- MySQL
+- Railway (Database Hosting)
+
+**AI Integration**
+- Google Gemini API
+
+**Deployment & Tools**
+- Render
+- Docker
+- Git & GitHub
+- MySQL Workbench
+- IntelliJ IDEA / VS Code
+
+---
+
+## ⚙️ Getting Started
+
+Want to run Anime Chat locally? Follow these steps.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Java 21 or later
+- Maven
+- MySQL
+- Git
+- A Google Gemini API key
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+```bash
+cd anime-chat
+```
+
+### 2. Configure environment variables
+
+Create a `.env` file or configure the required environment variables in your development environment.
+
+Example configuration:
+
+```env
+DB_URL=jdbc:mysql://localhost:3306/anime_chat
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+
+GEMINI_API_KEY=your_api_key
+
+PORT=8080
+SESSION_COOKIE_SECURE=false
+```
+
+Make sure your environment variable names match those used in your application configuration.
+
+**Important:** Never commit API keys, database credentials, or other sensitive information to GitHub.
+
+### 3. Run the application
+
+Using Maven:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows:
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+### 4. Open the application
+
+Visit:
+
+```text
+http://localhost:8080
+```
+
+You're ready to start chatting!
+
+---
+
+## 📁 Project Structure
+
+```text
+anime-chat/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── ...          # Backend source code
+│   │   │
+│   │   └── resources/
+│   │       ├── static/      # CSS, JavaScript, images
+│   │       ├── templates/   # HTML templates
+│   │       └── application.yml
+│   │
+│   └── test/                # Test files
+│
+├── pom.xml
+├── Dockerfile
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🚀 What's Next?
+
+Anime Chat is an evolving project. There are plenty of ideas and improvements planned for the platform.
+
+Some areas of future development include:
+
+- Expanding the character collection.
+- Improving character memory and conversational continuity.
+- Introducing more interactive features.
+- Enhancing the overall user experience.
+- Optimising AI responses and performance.
+
+---
+
+## 🤝 Contributions
+
+Anime Chat is a growing project, and contributions, suggestions, and feedback are always appreciated.
+
+If you have ideas for new characters, features, or improvements, feel free to open an issue or submit a pull request.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Make your changes and submit a pull request.
+
+---
+
+## ⚠️ Disclaimer
+
+Anime Chat is an independent fan-made project created for entertainment and educational purposes.
+
+All anime characters, names, and associated intellectual properties belong to their respective creators and copyright holders.
+
+This project is not affiliated with, endorsed by, or officially associated with any anime studio, publisher, or intellectual property owner.
+
+AI-generated responses are fictional interpretations of characters and do not represent official dialogue or canon material.
+
+---
+
+## 💙 A Note
+
+Built with curiosity, creativity, and a love for anime.
+
+**Because sometimes, the best conversations are with characters who don't actually exist.**
+
+⭐ If you enjoy Anime Chat, consider giving this repository a star!
