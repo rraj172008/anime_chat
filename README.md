@@ -1,12 +1,6 @@
 # ✦ Anime Chat
 
-### Your favourite anime characters. Your conversations. Your world.
-
 Anime Chat is an AI-powered platform that lets you interact with your favourite anime characters through immersive, character-driven conversations.
-
-Ever wanted to have a conversation with Levi Ackerman, debate with Light Yagami, or simply talk to your favourite anime character?
-
-Now you can.
 
 Anime Chat brings fictional characters to life through AI, giving each character a distinct personality, conversational style, and unique way of interacting.
 
